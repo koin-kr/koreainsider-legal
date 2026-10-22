@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KOIN — Korea Insider</title>
+    <link rel="canonical" href="https://www.koreainsider.kr/" />
+    <meta name="theme-color" content="#3b82f6" />
+    <link rel="icon" type="image/png" sizes="400x400" href="/assets/koin-logo-.png" />
+    <link rel="apple-touch-icon" href="/assets/koin-logo-.png" />
     <meta
       name="description"
       content="여행 앱, 번역 앱, 예약 앱, 커뮤니티 앱... 다 깔지 마세요. 한국에서 필요한 건 Koin 하나면 끝."
@@ -15,10 +19,11 @@
     />
     <meta
       property="og:image"
-      content="https://koreainsider.kr/assets/og-image.png"
+      content="https://www.koreainsider.kr/assets/og-image.png"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://koreainsider.kr" />
+    <meta property="og:site_name" content="KOIN" />
+    <meta property="og:url" content="https://www.koreainsider.kr/" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
@@ -3020,31 +3025,45 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
-            "@id": "https://koreainsider.kr/#organization",
+            "@type": "WebSite",
+            "@id": "https://www.koreainsider.kr/#website",
             "name": "KOIN",
             "alternateName": "Korea Insider",
-            "url": "https://koreainsider.kr",
-            "logo": "https://koreainsider.kr/assets/koin-logo.png",
-            "email": "team@koreainsider.kr"
+            "url": "https://www.koreainsider.kr/",
+            "publisher": { "@id": "https://www.koreainsider.kr/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.koreainsider.kr/#organization",
+            "name": "KOIN",
+            "alternateName": "Korea Insider",
+            "url": "https://www.koreainsider.kr/",
+            "logo": "https://www.koreainsider.kr/assets/koin-logo.png",
+            "email": "team@koreainsider.kr",
+            "sameAs": [
+              "https://apps.apple.com/kr/app/koin/id6760605411",
+              "https://play.google.com/store/apps/details?id=kr.koreainsider.koin&hl=ko"
+            ]
           },
           {
             "@type": "MobileApplication",
             "name": "KOIN — Korea Insider",
             "operatingSystem": "iOS",
             "applicationCategory": "TravelApplication",
-            "url": "https://koreainsider.kr",
+            "url": "https://www.koreainsider.kr/",
             "downloadUrl": "https://apps.apple.com/kr/app/koin/id6760605411",
-            "publisher": { "@id": "https://koreainsider.kr/#organization" }
+            "installUrl": "https://apps.apple.com/kr/app/koin/id6760605411",
+            "publisher": { "@id": "https://www.koreainsider.kr/#organization" }
           },
           {
             "@type": "MobileApplication",
             "name": "KOIN — Korea Insider",
             "operatingSystem": "Android",
             "applicationCategory": "TravelApplication",
-            "url": "https://koreainsider.kr",
+            "url": "https://www.koreainsider.kr/",
             "downloadUrl": "https://play.google.com/store/apps/details?id=kr.koreainsider.koin&hl=ko",
-            "publisher": { "@id": "https://koreainsider.kr/#organization" }
+            "installUrl": "https://play.google.com/store/apps/details?id=kr.koreainsider.koin&hl=ko",
+            "publisher": { "@id": "https://www.koreainsider.kr/#organization" }
           },
           {
             "@type": "FAQPage",

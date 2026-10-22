@@ -43,4 +43,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://koreainsider.kr/sitemap.xml
+Sitemap: https://www.koreainsider.kr/sitemap.xml

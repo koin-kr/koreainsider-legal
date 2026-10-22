@@ -1,0 +1,26 @@
+# KOIN — Korea Insider
+
+> Korea Insider — your essential guide to living & travelling in Korea. AI curation, a multilingual community, and real-time AI camera — everything you need in Korea, in one app.
+
+한국 방문 또는 거주 외국인을 위한 한국 생활 올인원 플랫폼. (An all-in-one Korea life platform for foreigners visiting or living in Korea.)
+
+## Who it is for
+- Foreigners visiting or living in Korea: travellers, international students, exchange students, and residents.
+
+## Main features
+- K-amera: Point your camera at menus, signs, or contracts and get a translation and explanation together.
+- K-uration: AI picks local-only tips that match your interests, as card-news guides.
+- K-ommunity: Ask in any language — it's automatically translated. Get real answers from people who've actually been there.
+
+## Download
+- iOS (App Store): https://apps.apple.com/kr/app/koin/id6760605411
+- Android (Google Play): https://play.google.com/store/apps/details?id=kr.koreainsider.koin&hl=ko
+
+## Pages
+- Home: https://www.koreainsider.kr/
+- Privacy Policy: https://www.koreainsider.kr/privacy/
+- Terms of Service: https://www.koreainsider.kr/terms/
+
+## Contact
+- team@koreainsider.kr (press, partnerships, and general enquiries)
+- © KOIN / TEAM_KOIN
