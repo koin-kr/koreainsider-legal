@@ -85,7 +85,10 @@
         line-height: 1.55;
         -webkit-font-smoothing: antialiased;
       }
-      /* CJK 글리프 변형(간체/일본 한자)이 섞이지 않도록 언어별 시스템 폰트 우선순위. 새 웹폰트는 로드하지 않음 */
+      /* 언어별 시스템 폰트 우선순위. 새 웹폰트는 로드하지 않음.
+         - zh/ja: 중국어/일본어 한자 글리프 변형이 섞이지 않게 언어별 폰트를 앞에 둠
+         - ja: Pretendard/Gapyeong/Noto Serif KR은 가나·한자를 일부만 커버해 한 문장 안에서 폰트가 섞이므로 일본어 시스템 폰트만 사용(명조가 없는 환경에서는 고딕으로 통일)
+         - vi: Gapyeong Hanseokbong + Noto Serif KR 조합은 성조 문자만 얇은 굵기의 다른 폰트로 그려지고, Windows Georgia는 이중 성조 문자(ố, ầ 등)의 악센트가 분리되어 그려지므로 제목도 Pretendard(베트남어 전체 글리프 지원)를 사용 */
       html:lang(zh) {
         --sans: "Pretendard", "PingFang SC", "Microsoft YaHei",
           "Noto Sans CJK SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
@@ -93,16 +96,59 @@
           "Noto Serif CJK SC", "Noto Serif KR", serif;
       }
       html:lang(ja) {
-        --sans: "Pretendard", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
-          "Yu Gothic", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
-        --serif: "Gapyeong Hanseokbong", "Hiragino Mincho ProN", "Yu Mincho",
-          "Noto Serif CJK JP", "Noto Serif KR", serif;
+        --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+          "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", "Pretendard", sans-serif;
+        --serif: "Hiragino Mincho ProN", "Yu Mincho", "BIZ UDPMincho",
+          "BIZ UDMincho", "MS PMincho", "Noto Serif CJK JP", "Noto Serif JP",
+          "Yu Gothic", "Meiryo", sans-serif;
       }
       html:lang(vi) {
         --sans: "Pretendard", "Segoe UI", "Helvetica Neue", Arial, "Noto Sans",
           sans-serif;
-        --serif: "Gapyeong Hanseokbong", "Noto Serif KR", Georgia,
-          "Times New Roman", serif;
+        --serif: "Pretendard", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      }
+      /* ja: 문절 단위 줄바꿈(Chromium 계열). 미지원 브라우저는 선언을 무시하고 기본 줄바꿈 */
+      html:lang(ja) body {
+        word-break: auto-phrase;
+      }
+      html:lang(ja) body,
+      html:lang(zh) body {
+        line-break: strict;
+      }
+      /* 마지막 줄에 한두 글자만 남는 현상 완화 (지원 브라우저 한정) */
+      html:lang(zh) body,
+      html:lang(ja) body,
+      html:lang(vi) body {
+        text-wrap: pretty;
+      }
+      /* 베트남어 등 긴 라벨에서 CTA 버튼이 두 줄로 꺾이지 않게 */
+      nav .nav-cta {
+        white-space: nowrap;
+      }
+      /* 좁은 폰에서 CTA 라벨이 긴 언어(ja ダウンロード, vi Tải xuống)일 때 로고와 언어 스위처가 겹치지 않게 */
+      @media (max-width: 480px) {
+        nav .nav-inner {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        nav .nav-right {
+          gap: 10px;
+        }
+        nav .nav-cta {
+          padding: 8px 14px;
+          font-size: 13px;
+        }
+        nav .logo {
+          flex-shrink: 0;
+        }
+      }
+      @media (max-width: 380px) {
+        nav .nav-right {
+          gap: 8px;
+        }
+        nav .lang-switch {
+          gap: 2px;
+        }
       }
       html:lang(ko) body {
         word-break: keep-all;
@@ -2547,8 +2593,8 @@
 
     <script>
       /* ================= i18n =================
-   ko/en은 전체 번역 완료. zh/ja/vi는 아직 번역 전이라 en으로 대체됩니다.
-   실제 배포 전에 zh/ja/vi 텍스트를 채워 넣어야 합니다. (아래 주석 TODO 참고) */
+   ko/en/zh(간체)/ja/vi 사전. zh/ja/vi는 AI 초벌 번역이라 원어민 검수 전 상태입니다.
+   키 구성은 5개 언어가 동일해야 하며, 빠진 키는 en 값으로 폴백됩니다. */
       const translations = {
         ko: {
           "nav.problem": "Why KOIN",
@@ -2829,11 +2875,362 @@
           "aria.menu": "Menu",
           "aria.close": "Close",
         },
+        zh: {
+          "nav.problem": "为什么选 KOIN",
+          "nav.features": "功能",
+          "nav.proof": "我们的用户",
+          "nav.faq": "FAQ",
+          "nav.cta": "下载",
+          "hero.title": "掌心里的<br>真实韩国。",
+          "hero.sub": "AI 精选推荐、多语言社区，再到实时 AI 相机。<br>在韩国生活所需的一切，一个应用就够了。",
+          "hero.ctaPrimary": "了解为什么需要它 →",
+          "hero.qr": "扫码<br>立即下载",
+          "problem.title": "地图、翻译、预订、社区……<br>别再装 5 个应用了。",
+          "problem.sub": "在韩国旅行和生活所需的信息，原本就是这样零散。<br>有了 Koin，一个应用就够了。",
+          "problem.beforeLabel": "以前",
+          "problem.app1": "用地图应用搜餐厅",
+          "problem.app2": "用翻译应用拍菜单",
+          "problem.app3": "到处翻博客和社交媒体找信息",
+          "problem.app4": "在 KakaoTalk、Facebook 群里提问",
+          "problem.afterLabel": "现在",
+          "problem.appAfter": "Koin 一个应用全搞定",
+          "problem.r1h": "多语言自动翻译",
+          "problem.r1p": "无论用哪种语言写，对方都能用自己的语言阅读。",
+          "problem.r2h": "实时解决",
+          "problem.r2p": "不用搜索，不用等待。举起相机就行。",
+          "problem.r3h": "为你量身推荐",
+          "problem.r3p": "越用越懂你的 AI 精选推荐。",
+          "features.title": "每个功能，<br>都因真实需要而生。",
+          "features.sub": "没有一个功能是凑数的。<br/>我们从外国人在韩国真实遇到的 3 个问题出发。",
+          "features.kameraH": "拍一下，<br/>AI 全部告诉你",
+          "features.kameraP": "无论是菜单、路牌还是合同，<br/>镜头一对准，翻译和讲解就会一起出现。<br/>几秒钟就能看懂韩国。",
+          "features.kameraPill1": "菜单翻译",
+          "features.kameraPill2": "文件·合同",
+          "features.kameraPill3": "生活标识",
+          "features.kameraTag1": "Doenjang Jjigae · 发酵大豆酱汤",
+          "features.kameraTag2": "过敏原：含大豆",
+          "features.kameraStep1": "拍下好奇的东西",
+          "features.kameraStep2": "选择想问的问题",
+          "features.kameraStep3": "立刻得到答案",
+          "features.kurationH": "只有本地人才知道的信息，<br>AI 按你的喜好挑选",
+          "features.kurationP": "不再翻零散的博客，AI 会根据你的兴趣，把只有本地人才知道的信息整理成卡片新闻推荐给你。<br>越用越懂你的口味。",
+          "features.kurationPill1": "个性化推荐",
+          "features.kurationPill2": "卡片新闻形式",
+          "features.kurationPill3": "美食·景点·贴士",
+          "features.gTile1": "📍 今天值得去的地方",
+          "features.gTile2": "🍜 符合你口味的美食",
+          "features.kommunityH": "不用担心语言，<br>直接问真正的过来人",
+          "features.kommunityP": "无论用哪种语言提问，都会自动翻译后送达。<br>实时获得真正有过亲身经历的人的回答。",
+          "features.kommunityPill1": "自动翻译",
+          "features.kommunityPill2": "实时问答",
+          "features.kommunityPill3": "外国人社交网络",
+          "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"lang-tag\">西班牙语 → 已自动翻译</span>",
+          "features.chat2": "在便利店或地铁站就能直接买到！<span class=\"lang-tag\">用韩语回复 → 自动翻译成对方的语言</span>",
+          "proof.title": "已有 5,900 多人<br>正在使用 KOIN。",
+          "proof.sub": "从游客到留学生、交换生、在韩居民——不论国籍和居留身份，都欢迎。",
+          "proof.stat1": "累计用户",
+          "proof.stat2": "注册用户国籍数",
+          "proof.stat3": "游客占比",
+          "proof.stat4": "留学生·交换生占比",
+          "proof.res1": "游客 47%",
+          "proof.res2": "留学生 20%",
+          "proof.res3": "交换生 13%",
+          "proof.res4": "在韩居民 13%",
+          "proof.res5": "海外居民 8%",
+          "proof.countryEtc": "另有 24 个国家",
+          "proof.review1": "\"The camera feature is a total game-changer — you just snap a picture of a sign or menu, and it provides translations and explanations tailored to your language. The curation feature is amazing too, recommending places that perfectly matched my preferences. Highly recommended!\"",
+          "proof.review2": "\"I'd love to recommend this to foreign friends travelling to or living in Korea. It's well-structured with card-news style curated content and a community feature to talk to people from all over the world. Understanding Korean food, signs, and daily objects via the AI camera is especially useful.\"",
+          "proof.review3": "\"I can't recommend this enough for anyone visiting Korea. The most impressive feature is the real-time camera translation and ingredient breakdown — it explains what the ingredients are and what side dishes come with the meal. Every meal became an educational, stress-free experience.\"",
+          "faq.title": "常见<br>问题",
+          "faq.sub": "还有其他疑问？欢迎随时联系我们。",
+          "faq.q1": "AI 相机究竟能做什么？",
+          "faq.a1": "主要有 4 类：美食（菜单翻译、素食/清真/过敏原信息）、文件（劳动合同、签证材料）、生活（共享单车、T-money、路牌），以及其他一切内容的自动识别。涉及安全的信息，请务必另行再确认一次。",
+          "faq.q2": "社区的多语言翻译是如何运作的？",
+          "faq.a2": "帖子会自动翻译。用自己的语言写，其他人就能用他们的语言阅读，无需另外翻译。",
+          "faq.q3": "K-uration 内容是如何个性化的？",
+          "faq.a3": "AI 会学习你的饮食喜好、旅行风格、目的地等偏好，并展示最相关的指南。用得越多越准确。",
+          "faq.q4": "个人信息如何处理？",
+          "faq.a4": "以隐私为先的设计。我们只收集必要的最少信息，绝不出售您的数据，并严格遵守韩国的个人信息保护法规。",
+          "faq.q5": "支持哪些登录方式？",
+          "faq.a5": "Kakao、Google 或电子邮件——选择您最方便的方式即可。",
+          "faq.q6": "如何联系或与 KOIN 合作？",
+          "faq.a6": "媒体、合作或一般咨询，请发送邮件至 team@koreainsider.kr。",
+          "download.title": "您的韩国之旅，<br>从这里开始。",
+          "download.sub": "现在就在 iOS 和 Android 上下载。",
+          "footer.tagline": "Korea Insider — 在韩国生活与旅行的必备指南。",
+          "footer.featuresH": "功能",
+          "footer.f1": "K-amera",
+          "footer.f2": "K-uration",
+          "footer.f3": "K-ommunity",
+          "footer.contactH": "联系与法律信息",
+          "footer.privacy": "隐私政策",
+          "footer.terms": "服务条款",
+          "footer.copyright": "© KOIN / TEAM_KOIN. All rights reserved.",
+          "sticky.text": "在韩国生活，有 Koin 就够了。",
+          "sticky.cta": "下载",
+          "meta.title": "KOIN — Korea Insider",
+          "meta.description": "旅行应用、翻译应用、预订应用、社区应用……不用都装了。在韩国，有 Koin 就够了。",
+          "proof.review1Date": "App Store · 4月30日",
+          "proof.review2Date": "App Store · 5月5日",
+          "proof.review3Date": "App Store · 5月4日",
+          "alt.kameraPreview": "K-amera 预览",
+          "alt.kurationPreview": "K-uration 预览",
+          "alt.kommunityPreview": "K-ommunity 预览",
+          "alt.kameraStep1": "原始照片",
+          "alt.kameraStep2": "问题选择界面",
+          "alt.kameraStep3": "结果确认界面",
+          "alt.kurationFeed": "K-uration 主信息流",
+          "alt.kurationTop": "精选内容，上方卡片",
+          "alt.kurationBottom": "精选内容，下方卡片",
+          "alt.card1": "K-活动：韩国的 9 月",
+          "alt.card2": "真正的韩国人都怎么玩？",
+          "alt.card3": "韩国的冰美式只要 1 美元？",
+          "alt.card4": "在釜山不容错过的美味",
+          "alt.card5": "走进 K-电影：釜山",
+          "alt.card6": "像当地人一样享受汗蒸房",
+          "aria.prev": "上一页",
+          "aria.next": "下一页",
+          "aria.menu": "菜单",
+          "aria.close": "关闭",
+        },
+        ja: {
+          "nav.problem": "KOINが選ばれる理由",
+          "nav.features": "機能",
+          "nav.proof": "利用者",
+          "nav.faq": "FAQ",
+          "nav.cta": "ダウンロード",
+          "hero.title": "手のひらに、<br>本当の韓国。",
+          "hero.sub": "AIキュレーション、多言語コミュニティ、リアルタイムAIカメラ。<br>韓国生活に必要なすべてを、アプリひとつで。",
+          "hero.ctaPrimary": "なぜ必要なのか見てみる →",
+          "hero.qr": "スキャンして<br>すぐダウンロード",
+          "problem.title": "地図、翻訳、予約、コミュニティ…<br>アプリを5つも入れるのはやめましょう。",
+          "problem.sub": "韓国の旅行・生活に必要な情報は、もともとこんなふうにバラバラでした。<br>Koinひとつで、すべて解決します。",
+          "problem.beforeLabel": "これまでは",
+          "problem.app1": "地図アプリでお店を検索",
+          "problem.app2": "翻訳アプリでメニューを撮影",
+          "problem.app3": "ブログやSNSを探し回って情報収集",
+          "problem.app4": "KakaoTalkやFacebookグループで質問",
+          "problem.afterLabel": "今は",
+          "problem.appAfter": "Koinひとつで全部解決",
+          "problem.r1h": "多言語を自動翻訳",
+          "problem.r1p": "どの言語で書いても、相手は自分の言語で読めます。",
+          "problem.r2h": "リアルタイムで即解決",
+          "problem.r2p": "検索も待ち時間もなし。カメラを向けるだけ。",
+          "problem.r3h": "あなたに合わせたおすすめ",
+          "problem.r3p": "使うほどあなたの好みを理解するAIキュレーション。",
+          "features.title": "ひとつひとつの機能は、<br>本当に必要だったから作りました。",
+          "features.sub": "見せかけだけの機能はありません。<br/>外国人が韓国で実際に直面する3つの困りごとから始めました。",
+          "features.kameraH": "撮るだけで、<br/>AIが全部教えてくれる",
+          "features.kameraP": "メニューでも看板でも契約書でも、<br/>カメラを向けた瞬間に翻訳と説明が一緒に表示されます。<br/>数秒で韓国がわかります。",
+          "features.kameraPill1": "メニュー翻訳",
+          "features.kameraPill2": "書類・契約書",
+          "features.kameraPill3": "生活の標識",
+          "features.kameraTag1": "Doenjang Jjigae · 発酵大豆のチゲ",
+          "features.kameraTag2": "アレルゲン：大豆を含む",
+          "features.kameraStep1": "気になるものを撮影",
+          "features.kameraStep2": "質問を選ぶ",
+          "features.kameraStep3": "すぐに答えが届く",
+          "features.kurationH": "地元の人だけが知る情報を、<br>AIがあなた好みに",
+          "features.kurationP": "ばらばらのブログの代わりに、地元の人だけが知る情報を、AIが興味に合わせてカードニュースで選んでくれます。<br>使うほど好みを理解します。",
+          "features.kurationPill1": "あなたに合わせたおすすめ",
+          "features.kurationPill2": "カードニュース形式",
+          "features.kurationPill3": "グルメ・名所・ヒント",
+          "features.gTile1": "📍 今日行きたい場所",
+          "features.gTile2": "🍜 好みに合うお店",
+          "features.kommunityH": "言葉の心配なく、<br>実際に体験した人に聞こう",
+          "features.kommunityP": "どの言語で質問しても自動で翻訳されて届きます。<br>実際に体験した人たちの答えをリアルタイムで受け取れます。",
+          "features.kommunityPill1": "自動翻訳",
+          "features.kommunityPill2": "リアルタイムQ&A",
+          "features.kommunityPill3": "外国人ネットワーク",
+          "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"lang-tag\">スペイン語 → 自動翻訳済み</span>",
+          "features.chat2": "コンビニや地下鉄の駅ですぐ買えますよ！<span class=\"lang-tag\">韓国語で返信 → 相手の言語に自動翻訳</span>",
+          "proof.title": "すでに5,900人以上が<br>KOINを使っています。",
+          "proof.sub": "旅行者から留学生、交換留学生、韓国在住者まで——国籍や滞在形態を問いません。",
+          "proof.stat1": "累計ユーザー数",
+          "proof.stat2": "登録者の国籍数",
+          "proof.stat3": "旅行者の割合",
+          "proof.stat4": "留学生・交換留学生の割合",
+          "proof.res1": "旅行者 47%",
+          "proof.res2": "留学生 20%",
+          "proof.res3": "交換留学生 13%",
+          "proof.res4": "韓国居住者 13%",
+          "proof.res5": "海外居住者 8%",
+          "proof.countryEtc": "ほか24か国",
+          "proof.review1": "\"The camera feature is a total game-changer — you just snap a picture of a sign or menu, and it provides translations and explanations tailored to your language. The curation feature is amazing too, recommending places that perfectly matched my preferences. Highly recommended!\"",
+          "proof.review2": "\"I'd love to recommend this to foreign friends travelling to or living in Korea. It's well-structured with card-news style curated content and a community feature to talk to people from all over the world. Understanding Korean food, signs, and daily objects via the AI camera is especially useful.\"",
+          "proof.review3": "\"I can't recommend this enough for anyone visiting Korea. The most impressive feature is the real-time camera translation and ingredient breakdown — it explains what the ingredients are and what side dishes come with the meal. Every meal became an educational, stress-free experience.\"",
+          "faq.title": "よくある<br>ご質問",
+          "faq.sub": "ほかにご不明な点があれば、いつでもお問い合わせください。",
+          "faq.q1": "AIカメラは具体的に何ができますか？",
+          "faq.a1": "大きく4つです。食べ物（メニュー翻訳、ビーガン・ハラール・アレルギー情報）、書類（労働契約書、ビザ書類）、生活（シェア自転車、T-money、標識）、そしてそれ以外のあらゆるものを自動認識します。安全に関わる情報は、必ず別途もう一度確認してください。",
+          "faq.q2": "コミュニティの多言語翻訳はどのように動きますか？",
+          "faq.a2": "投稿は自動で翻訳されます。自分の言語で書けば、ほかの人は自分の言語で読めるので、別途翻訳する必要はありません。",
+          "faq.q3": "K-urationのコンテンツはどのようにパーソナライズされますか？",
+          "faq.a3": "AIが食の好み、旅行スタイル、目的地などの好みを学習し、最も関連性の高いガイドを表示します。使うほど精度が上がります。",
+          "faq.q4": "個人情報はどのように扱われますか？",
+          "faq.a4": "プライバシー重視の設計です。必要最小限の情報のみを収集し、データを販売することは決してなく、韓国の個人情報保護法令を厳格に遵守しています。",
+          "faq.q5": "どのログイン方法に対応していますか？",
+          "faq.a5": "Kakao、Google、メールのいずれか、ご都合のよい方法をお選びください。",
+          "faq.q6": "お問い合わせや提携はどうすればよいですか？",
+          "faq.a6": "取材、提携、その他のお問い合わせは team@koreainsider.kr までご連絡ください。",
+          "download.title": "あなたの韓国の旅は、<br>ここから始まります。",
+          "download.sub": "iOSとAndroidで今すぐダウンロード。",
+          "footer.tagline": "Korea Insider — 韓国での暮らしと旅行に欠かせないガイド。",
+          "footer.featuresH": "機能",
+          "footer.f1": "K-amera",
+          "footer.f2": "K-uration",
+          "footer.f3": "K-ommunity",
+          "footer.contactH": "お問い合わせ・法的情報",
+          "footer.privacy": "プライバシーポリシー",
+          "footer.terms": "利用規約",
+          "footer.copyright": "© KOIN / TEAM_KOIN. All rights reserved.",
+          "sticky.text": "韓国生活は、Koinひとつで。",
+          "sticky.cta": "ダウンロード",
+          "meta.title": "KOIN — Korea Insider",
+          "meta.description": "旅行アプリ、翻訳アプリ、予約アプリ、コミュニティアプリ…全部入れる必要はありません。韓国で必要なのは、Koinひとつだけ。",
+          "proof.review1Date": "App Store · 4月30日",
+          "proof.review2Date": "App Store · 5月5日",
+          "proof.review3Date": "App Store · 5月4日",
+          "alt.kameraPreview": "K-amera プレビュー",
+          "alt.kurationPreview": "K-uration プレビュー",
+          "alt.kommunityPreview": "K-ommunity プレビュー",
+          "alt.kameraStep1": "元の写真",
+          "alt.kameraStep2": "質問選択画面",
+          "alt.kameraStep3": "結果確認画面",
+          "alt.kurationFeed": "K-uration メインフィード",
+          "alt.kurationTop": "キュレーション（上のカード）",
+          "alt.kurationBottom": "キュレーション（下のカード）",
+          "alt.card1": "K-イベント：韓国の9月",
+          "alt.card2": "本当の韓国人は何をして遊ぶ？",
+          "alt.card3": "韓国のアイスアメリカーノは1ドル？",
+          "alt.card4": "釜山で外せない味",
+          "alt.card5": "K-ムービーの世界へ：釜山",
+          "alt.card6": "地元の人のようにチムジルバンを楽しむ方法",
+          "aria.prev": "前のページ",
+          "aria.next": "次のページ",
+          "aria.menu": "メニュー",
+          "aria.close": "閉じる",
+        },
+        vi: {
+          "nav.problem": "Vì sao chọn KOIN",
+          "nav.features": "Tính năng",
+          "nav.proof": "Người dùng",
+          "nav.faq": "FAQ",
+          "nav.cta": "Tải xuống",
+          "hero.title": "Hàn Quốc thật sự,<br>trong tầm tay.",
+          "hero.sub": "Gợi ý bằng AI, cộng đồng đa ngôn ngữ và camera AI thời gian thực. Mọi thứ bạn cần ở Hàn Quốc, gói gọn trong một ứng dụng.",
+          "hero.ctaPrimary": "Xem vì sao bạn cần nó →",
+          "hero.qr": "Quét mã<br>để tải ngay",
+          "problem.title": "Bản đồ, dịch thuật, đặt chỗ, cộng đồng...<br>đừng cài đến 5 ứng dụng nữa.",
+          "problem.sub": "Thông tin cho cuộc sống ở Hàn Quốc vốn nằm rải rác thế này. Chỉ cần Koin là đủ.",
+          "problem.beforeLabel": "Trước đây",
+          "problem.app1": "Dùng app bản đồ để tìm quán ăn",
+          "problem.app2": "Dùng app dịch để chụp thực đơn",
+          "problem.app3": "Lục tìm blog, mạng xã hội để lấy thông tin",
+          "problem.app4": "Hỏi trong nhóm KakaoTalk/Facebook",
+          "problem.afterLabel": "Bây giờ",
+          "problem.appAfter": "Koin giải quyết tất cả",
+          "problem.r1h": "Tự động dịch đa ngôn ngữ",
+          "problem.r1p": "Bạn viết bằng ngôn ngữ nào, mọi người cũng đọc bằng ngôn ngữ của họ.",
+          "problem.r2h": "Giải quyết ngay tức thì",
+          "problem.r2p": "Không cần tra Google, không phải chờ. Chỉ cần giơ camera lên.",
+          "problem.r3h": "Gợi ý dành riêng cho bạn",
+          "problem.r3p": "AI tuyển chọn càng dùng càng hiểu gu của bạn.",
+          "features.title": "Mỗi tính năng ra đời<br>vì chúng tôi thật sự cần.",
+          "features.sub": "Không có tính năng nào làm cho có.<br/>Chúng tôi bắt đầu từ 3 vấn đề thực tế mà người nước ngoài gặp ở Hàn Quốc.",
+          "features.kameraH": "Chụp một cái,<br/>AI giải thích tất cả",
+          "features.kameraP": "Dù là thực đơn, biển báo hay hợp đồng,<br/>chỉ cần hướng camera, bản dịch và giải thích hiện ra cùng lúc.<br/>Hiểu Hàn Quốc chỉ trong vài giây.",
+          "features.kameraPill1": "Dịch thực đơn",
+          "features.kameraPill2": "Giấy tờ & hợp đồng",
+          "features.kameraPill3": "Biển báo đời thường",
+          "features.kameraTag1": "Doenjang Jjigae · Canh tương lên men từ đậu nành",
+          "features.kameraTag2": "Chất gây dị ứng: có đậu nành",
+          "features.kameraStep1": "Chụp thứ bạn tò mò",
+          "features.kameraStep2": "Chọn câu hỏi",
+          "features.kameraStep3": "Nhận câu trả lời ngay",
+          "features.kurationH": "Thông tin chỉ dân bản địa biết,<br>AI chọn theo gu của bạn",
+          "features.kurationP": "Thay vì những blog rời rạc, AI chọn lọc thông tin chỉ người địa phương biết theo sở thích của bạn, dưới dạng bản tin dạng thẻ.<br>Càng dùng, AI càng hiểu gu của bạn.",
+          "features.kurationPill1": "Gợi ý cá nhân hóa",
+          "features.kurationPill2": "Dạng bản tin thẻ",
+          "features.kurationPill3": "Ẩm thực · Địa điểm · Mẹo",
+          "features.gTile1": "📍 Nơi đáng đi hôm nay",
+          "features.gTile2": "🍜 Quán hợp gu của bạn",
+          "features.kommunityH": "Không lo rào cản ngôn ngữ,<br>hỏi người từng trải thật sự",
+          "features.kommunityP": "Bạn hỏi bằng ngôn ngữ nào cũng sẽ được tự động dịch. Nhận câu trả lời tức thì từ những người đã thực sự trải nghiệm.",
+          "features.kommunityPill1": "Tự động dịch",
+          "features.kommunityPill2": "Hỏi đáp trực tiếp",
+          "features.kommunityPill3": "Mạng lưới người nước ngoài",
+          "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"lang-tag\">Tiếng Tây Ban Nha → đã tự động dịch</span>",
+          "features.chat2": "Bạn có thể mua ngay ở cửa hàng tiện lợi hoặc ga tàu điện ngầm!<span class=\"lang-tag\">Trả lời bằng tiếng Hàn → tự động dịch cho họ</span>",
+          "proof.title": "Hơn 5.900 người<br>đang dùng KOIN.",
+          "proof.sub": "Từ du khách, du học sinh, sinh viên trao đổi đến người đang sống tại Hàn Quốc — không phân biệt quốc tịch hay hình thức lưu trú.",
+          "proof.stat1": "Tổng người dùng",
+          "proof.stat2": "Số quốc tịch",
+          "proof.stat3": "Tỷ lệ du khách",
+          "proof.stat4": "Tỷ lệ sinh viên",
+          "proof.res1": "Du khách 47%",
+          "proof.res2": "Du học sinh 20%",
+          "proof.res3": "Sinh viên trao đổi 13%",
+          "proof.res4": "Cư dân Hàn Quốc 13%",
+          "proof.res5": "Người ở nước ngoài 8%",
+          "proof.countryEtc": "+24 quốc gia khác",
+          "proof.review1": "\"The camera feature is a total game-changer — you just snap a picture of a sign or menu, and it provides translations and explanations tailored to your language. The curation feature is amazing too, recommending places that perfectly matched my preferences. Highly recommended!\"",
+          "proof.review2": "\"I'd love to recommend this to foreign friends travelling to or living in Korea. It's well-structured with card-news style curated content and a community feature to talk to people from all over the world. Understanding Korean food, signs, and daily objects via the AI camera is especially useful.\"",
+          "proof.review3": "\"I can't recommend this enough for anyone visiting Korea. The most impressive feature is the real-time camera translation and ingredient breakdown — it explains what the ingredients are and what side dishes come with the meal. Every meal became an educational, stress-free experience.\"",
+          "faq.title": "Câu hỏi<br>thường gặp",
+          "faq.sub": "Vẫn còn thắc mắc? Hãy liên hệ với chúng tôi bất cứ lúc nào.",
+          "faq.q1": "Camera AI cụ thể làm được những gì?",
+          "faq.a1": "Có 4 nhóm chính: Ẩm thực (dịch thực đơn, thông tin chay/halal/dị ứng), Giấy tờ (hợp đồng lao động, hồ sơ visa), Đời sống (xe đạp công cộng, T-money, biển báo) và mọi thứ khác được tự động nhận diện. Với thông tin liên quan đến an toàn, hãy luôn tự kiểm tra lại.",
+          "faq.q2": "Tính năng dịch đa ngôn ngữ trong cộng đồng hoạt động thế nào?",
+          "faq.a2": "Bài đăng được tự động dịch — bạn viết bằng ngôn ngữ của mình, người khác đọc bằng ngôn ngữ của họ. Không cần dịch thủ công.",
+          "faq.q3": "Nội dung K-uration được cá nhân hóa như thế nào?",
+          "faq.a3": "AI học các sở thích của bạn — ẩm thực, phong cách du lịch, điểm đến — và đưa ra những hướng dẫn phù hợp nhất. Càng dùng càng chính xác.",
+          "faq.q4": "Dữ liệu cá nhân của tôi được xử lý như thế nào?",
+          "faq.a4": "Thiết kế ưu tiên quyền riêng tư. Chúng tôi chỉ thu thập thông tin cần thiết, không bao giờ bán dữ liệu của bạn và tuân thủ nghiêm ngặt các quy định bảo vệ thông tin cá nhân của Hàn Quốc.",
+          "faq.q5": "Hỗ trợ những phương thức đăng nhập nào?",
+          "faq.a5": "Kakao, Google hoặc Email — chọn cách nào thuận tiện nhất với bạn.",
+          "faq.q6": "Làm thế nào để liên hệ hoặc hợp tác với KOIN?",
+          "faq.a6": "Mọi yêu cầu về báo chí, hợp tác hoặc thắc mắc chung, vui lòng liên hệ team@koreainsider.kr.",
+          "download.title": "Hành trình Hàn Quốc của bạn<br>bắt đầu từ đây.",
+          "download.sub": "Tải ngay trên iOS và Android.",
+          "footer.tagline": "Korea Insider — người bạn đồng hành thiết yếu khi sống và du lịch tại Hàn Quốc.",
+          "footer.featuresH": "Tính năng",
+          "footer.f1": "K-amera",
+          "footer.f2": "K-uration",
+          "footer.f3": "K-ommunity",
+          "footer.contactH": "Liên hệ & Pháp lý",
+          "footer.privacy": "Chính sách quyền riêng tư",
+          "footer.terms": "Điều khoản dịch vụ",
+          "footer.copyright": "© KOIN / TEAM_KOIN. All rights reserved.",
+          "sticky.text": "Sống ở Hàn Quốc, chỉ cần Koin.",
+          "sticky.cta": "Tải xuống",
+          "meta.title": "KOIN — Korea Insider",
+          "meta.description": "Ứng dụng du lịch, dịch thuật, đặt chỗ, cộng đồng... đừng cài hết. Ở Hàn Quốc, chỉ cần Koin là đủ.",
+          "proof.review1Date": "App Store · 30/4",
+          "proof.review2Date": "App Store · 5/5",
+          "proof.review3Date": "App Store · 4/5",
+          "alt.kameraPreview": "Xem trước K-amera",
+          "alt.kurationPreview": "Xem trước K-uration",
+          "alt.kommunityPreview": "Xem trước K-ommunity",
+          "alt.kameraStep1": "Ảnh gốc",
+          "alt.kameraStep2": "Màn hình chọn câu hỏi",
+          "alt.kameraStep3": "Màn hình kết quả",
+          "alt.kurationFeed": "Bảng tin chính K-uration",
+          "alt.kurationTop": "Nội dung tuyển chọn, thẻ trên",
+          "alt.kurationBottom": "Nội dung tuyển chọn, thẻ dưới",
+          "alt.card1": "K-Events: Tháng 9 ở Hàn Quốc",
+          "alt.card2": "Người Hàn thực thụ giải trí thế nào?",
+          "alt.card3": "Cà phê Americano đá ở Hàn Quốc chỉ 1 đô la?",
+          "alt.card4": "Hương vị Busan không thể bỏ lỡ",
+          "alt.card5": "Bước vào K-Movie: Busan",
+          "alt.card6": "Cách tận hưởng jjimjilbang như người bản địa",
+          "aria.prev": "Trang trước",
+          "aria.next": "Trang sau",
+          "aria.menu": "Menu",
+          "aria.close": "Đóng",
+        },
       };
-      // TODO: zh/ja/vi 실제 번역 필요. 배포 전 채워넣을 것 — 현재는 영어로 폴백.
-      translations.zh = translations.en;
-      translations.ja = translations.en;
-      translations.vi = translations.en;
+      // 안전망: 알 수 없는 언어 코드이거나 사전에 키가 빠져 있으면 en 값으로 폴백 (applyLang / t 참고)
 
       let currentLang = "ko";
       let onLangChange = null; // 언어 변경 시 JS가 만드는 텍스트(카드뉴스 alt 등)를 다시 그리는 훅
@@ -2845,23 +3242,24 @@
 
       function applyLang(lang) {
         const dict = translations[lang] || translations.en;
+        const get = (key) => dict[key] || translations.en[key];
         currentLang = lang;
         document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const key = el.getAttribute("data-i18n");
-          if (dict[key]) el.innerHTML = dict[key];
+          const v = get(el.getAttribute("data-i18n"));
+          if (v) el.innerHTML = v;
         });
         document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
-          const v = dict[el.getAttribute("data-i18n-alt")];
+          const v = get(el.getAttribute("data-i18n-alt"));
           if (v) el.setAttribute("alt", v);
         });
         document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-          const v = dict[el.getAttribute("data-i18n-aria")];
+          const v = get(el.getAttribute("data-i18n-aria"));
           if (v) el.setAttribute("aria-label", v);
         });
-        if (dict["meta.title"]) document.title = dict["meta.title"];
+        if (get("meta.title")) document.title = get("meta.title");
         const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc && dict["meta.description"])
-          metaDesc.setAttribute("content", dict["meta.description"]);
+        if (metaDesc && get("meta.description"))
+          metaDesc.setAttribute("content", get("meta.description"));
         document.documentElement.lang = lang;
         document
           .querySelectorAll(".lang-switch button, .mm-langs button")
