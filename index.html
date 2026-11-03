@@ -454,6 +454,12 @@
         font-size: 13px;
         color: var(--sub);
       }
+      /* 폰으로 보는 화면에서는 자기 화면의 QR을 스캔할 수 없으므로 숨김 */
+      @media (max-width: 768px) {
+        .qr-box {
+          display: none;
+        }
+      }
 
       /* ===== KR-VISUAL: 대한민국 실루엣 + 기능 미리보기 플로팅 칩 ===== */
       .kr-visual {
