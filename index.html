@@ -732,6 +732,14 @@
         nav .nav-right .lang-switch {
           gap: 0;
         }
+        nav .nav-right .lang-switch button {
+          min-width: 30px;
+          min-height: 40px;
+        }
+        /* 고정 다운로드 바가 저작권 줄을 가리지 않게 */
+        footer {
+          padding-bottom: 104px;
+        }
         nav .nav-cta {
           display: none;
         }
@@ -817,6 +825,13 @@
         font-weight: 500;
         opacity: 0.75;
       }
+      .qa-translation {
+        display: block;
+        margin-top: 4px;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--sub);
+      }
       .qa-ask {
         background: #fff;
         margin-right: 32px;
@@ -831,33 +846,24 @@
         align-self: flex-start;
         padding: 2px 10px;
         border-radius: 4px;
-        background: var(--cobalt);
-        color: #fff;
+        background: #fff;
+        color: var(--text);
         font-size: 12px;
         font-weight: 700;
       }
-      .composer {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 6px;
-        padding: 12px 16px;
-        border-radius: 100px;
-        background: rgba(255, 255, 255, 0.94);
+      .hero-proof {
+        margin-bottom: 12px;
         font-size: 14px;
         color: var(--sub);
       }
-      .composer i {
-        flex-shrink: 0;
-        width: 2px;
-        height: 18px;
-        background: var(--cobalt);
-        animation: caret 1.1s steps(1) infinite;
+      .hero-proof b {
+        color: var(--text);
       }
-      @keyframes caret {
-        50% {
-          opacity: 0;
-        }
+      /* 브랜드 파랑은 행동 버튼에 */
+      nav .nav-cta,
+      #mobile-menu .nav-cta,
+      #sticky-bar .btn-primary {
+        background: var(--cobalt);
       }
       @media (max-width: 900px) {
         .hero {
@@ -865,7 +871,7 @@
         }
         .hero-grid {
           grid-template-columns: minmax(0, 520px);
-          grid-template-areas: "copy" "scene" "get";
+          grid-template-areas: "copy" "get" "scene";
           grid-template-rows: none;
           justify-content: center;
         }
@@ -880,11 +886,13 @@
           font-size: 15px;
           margin-bottom: 16px;
         }
+        .hero-get {
+          margin-bottom: 16px;
+        }
         .scene {
-          min-height: 440px;
+          min-height: 340px;
           padding: 14px;
-          padding-top: 90px;
-          margin-bottom: 24px;
+          padding-top: 60px;
         }
       }
       @media (max-width: 768px) {
@@ -962,15 +970,7 @@
         position: relative;
       }
       .kr-map {
-        position: absolute;
-        right: 6%;
-        top: 40px;
-        height: 420px;
-        opacity: 0.35;
-      }
-      .kr-map-shape,
-      .kr-map-jeju {
-        fill: var(--cobalt);
+        display: none;
       }
       #proof .section-sub,
       #proof .stat span,
@@ -1002,10 +1002,6 @@
         color: #c9d1f0;
       }
       @media (max-width: 760px) {
-        .kr-map {
-          right: -20px;
-          opacity: 0.2;
-        }
         .reviews {
           grid-template-columns: 1fr;
         }
@@ -1015,7 +1011,7 @@
       }
 
       #feature-kommunity {
-        background: #f1fac6;
+        background: #fff;
       }
       .community-grid {
         display: grid;
@@ -1284,16 +1280,16 @@
           <h1 class="hero-title" data-i18n="hero.title">
             Ask anything about Korea.<br />Locals answer.
           </h1>
-          <p class="hero-sub" data-i18n="problem.r1p">
-            Write in any language — everyone reads in theirs.
+          <p class="hero-sub" data-i18n="hero.sub">
+            Ask in your own language. Questions and answers are translated automatically.
           </p>
         </div>
         <div class="scene">
           <span class="qa-example" data-i18n="hero.example">Example</span>
           <div class="qa qa-ask" data-i18n="features.chat1">
-            ¿Dónde puedo comprar una T-money card?<span class="lang-tag"
-              >Spanish → auto-translated</span
-            >
+            ¿Dónde puedo comprar una T-money card?<span class="qa-translation"
+              >Where can I buy a T-money card?</span
+            ><span class="lang-tag">Spanish → auto-translated</span>
           </div>
           <div class="qa qa-answer" data-i18n="features.chat2">
             You can grab one at any convenience store or subway station!<span
@@ -1301,12 +1297,12 @@
               >Replied in Korean → auto-translated for them</span
             >
           </div>
-          <div class="composer">
-            <i aria-hidden="true"></i>
-            <span data-i18n="features.kameraStep2">Pick what you're curious about</span>
-          </div>
         </div>
         <div class="hero-get">
+          <p class="hero-proof">
+            <b>5,914+</b> <span data-i18n="proof.stat1">Total users</span> ·
+            <b>29</b> <span data-i18n="proof.stat2">Nationalities</span>
+          </p>
           <div class="hero-store-row">
             <a
               class="store-badge"
@@ -1321,7 +1317,7 @@
             </a>
             <a
               class="store-badge"
-              href="https://play.google.com/store/apps/details?id=kr.koreainsider.koin&hl=ko"
+              href="https://play.google.com/store/apps/details?id=kr.koreainsider.koin"
               target="_blank"
               rel="noopener"
             >
@@ -1504,8 +1500,8 @@
     <section id="feature-kommunity">
       <div class="wrap community-grid">
         <div>
-          <h2 class="section-title" data-i18n="problem.r1h">
-            Multilingual, automatically
+          <h2 class="section-title" data-i18n="features.kommunityH">
+            Ask real people,<br />no language barrier
           </h2>
           <p data-i18n="features.kommunityP">
             Ask in any language — it's automatically translated. Get real
@@ -1713,7 +1709,7 @@
           </a>
           <a
             class="store-badge"
-            href="https://play.google.com/store/apps/details?id=kr.koreainsider.koin&hl=ko"
+            href="https://play.google.com/store/apps/details?id=kr.koreainsider.koin"
             target="_blank"
             rel="noopener"
           >
@@ -1786,10 +1782,9 @@
           "nav.proof": "이용 현황",
           "nav.faq": "FAQ",
           "nav.cta": "다운로드",
-          "hero.title": "언어 걱정 없이,<br>진짜 경험자에게 물어보세요",
+          "hero.title": "한국, 뭐든 물어보세요.<br>현지인이 답해요.",
           "hero.example": "예시",
-          "hero.sub":
-            "AI 큐레이션, 다국어 커뮤니티, 실시간 AI 카메라까지.<br>한국 생활에 필요한 모든 것을 앱 하나로.",
+          "hero.sub": "내 언어로 물어보세요. 질문과 답변은 자동으로 번역돼요.",
           "hero.ctaPrimary": "자세히 알아보기 →",
           "hero.qr": "스캔해서<br>바로 다운로드",
           "problem.title":
@@ -1839,7 +1834,7 @@
           "features.kommunityPill2": "실시간 Q&A",
           "features.kommunityPill3": "외국인 네트워크",
           "features.chat1":
-            '¿Dónde puedo comprar una T-money card?<span class="lang-tag">스페인어 → 자동 번역됨</span>',
+            '¿Dónde puedo comprar una T-money card?<span class="qa-translation">티머니 카드는 어디서 살 수 있나요?</span><span class="lang-tag">스페인어 → 자동 번역됨</span>',
           "features.chat2":
             '편의점이나 지하철역에서 바로 살 수 있어요!<span class="lang-tag">한국어로 답장 → 상대 언어로 자동 번역</span>',
           "proof.title": "이미 5,900명 넘게<br>Koin과 함께하고 있어요.",
@@ -1926,7 +1921,7 @@
           "hero.title": "Ask anything about Korea.<br>Locals answer.",
           "hero.example": "Example",
           "hero.sub":
-            "AI curation, a multilingual community, and real-time AI camera — everything you need in Korea, in one app.",
+            "Ask in your own language. Questions and answers are translated automatically.",
           "hero.ctaPrimary": "See why you need it →",
           "hero.qr": "Scan to<br>download instantly",
           "problem.title":
@@ -1976,7 +1971,7 @@
           "features.kommunityPill2": "Live Q&A",
           "features.kommunityPill3": "Foreigner network",
           "features.chat1":
-            '¿Dónde puedo comprar una T-money card?<span class="lang-tag">Spanish → auto-translated</span>',
+            '¿Dónde puedo comprar una T-money card?<span class="qa-translation">Where can I buy a T-money card?</span><span class="lang-tag">Spanish → auto-translated</span>',
           "features.chat2":
             'You can grab one at any convenience store or subway station!<span class="lang-tag">Replied in Korean → auto-translated for them</span>',
           "proof.title": "Over 5,900 people<br>are already using KOIN.",
@@ -2064,8 +2059,9 @@
           "nav.proof": "我们的用户",
           "nav.faq": "FAQ",
           "nav.cta": "下载",
-          "hero.title": "不用担心语言，<br>直接问真正的过来人",
-          "hero.sub": "AI 精选推荐、多语言社区，再到实时 AI 相机。<br>在韩国生活所需的一切，一个应用就够了。",
+          "hero.title": "关于韩国，什么都可以问。<br>当地人来回答。",
+          "hero.example": "示例",
+          "hero.sub": "用你自己的语言提问，问题和回答都会自动翻译。",
           "hero.ctaPrimary": "了解为什么需要它 →",
           "hero.qr": "扫码<br>立即下载",
           "problem.title": "地图、翻译、预订、社区……<br>别再装 5 个应用了。",
@@ -2107,7 +2103,7 @@
           "features.kommunityPill1": "自动翻译",
           "features.kommunityPill2": "实时问答",
           "features.kommunityPill3": "外国人社交网络",
-          "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"lang-tag\">西班牙语 → 已自动翻译</span>",
+          "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"qa-translation\">在哪里可以买到 T-money 卡？</span><span class=\"lang-tag\">西班牙语 → 已自动翻译</span>",
           "features.chat2": "在便利店或地铁站就能直接买到！<span class=\"lang-tag\">用韩语回复 → 自动翻译成对方的语言</span>",
           "proof.title": "已有 5,900 多人<br>正在使用 KOIN。",
           "proof.sub": "从游客到留学生、交换生、在韩居民——不论国籍和居留身份，都欢迎。",
@@ -2182,8 +2178,9 @@
           "nav.proof": "利用者",
           "nav.faq": "FAQ",
           "nav.cta": "ダウンロード",
-          "hero.title": "言葉の心配なく、<br>実際に体験した人に聞こう",
-          "hero.sub": "AIキュレーション、多言語コミュニティ、リアルタイムAIカメラ。<br>韓国生活に必要なすべてを、アプリひとつで。",
+          "hero.title": "韓国のこと、何でも聞いて。<br>地元の人が答えます。",
+          "hero.example": "例",
+          "hero.sub": "自分の言語で質問できます。質問も回答も自動で翻訳されます。",
           "hero.ctaPrimary": "なぜ必要なのか見てみる →",
           "hero.qr": "スキャンして<br>すぐダウンロード",
           "problem.title": "地図、翻訳、予約、コミュニティ…<br>アプリを5つも入れるのはやめましょう。",
@@ -2225,7 +2222,7 @@
           "features.kommunityPill1": "自動翻訳",
           "features.kommunityPill2": "リアルタイムQ&A",
           "features.kommunityPill3": "外国人ネットワーク",
-          "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"lang-tag\">スペイン語 → 自動翻訳済み</span>",
+          "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"qa-translation\">T-moneyカードはどこで買えますか？</span><span class=\"lang-tag\">スペイン語 → 自動翻訳済み</span>",
           "features.chat2": "コンビニや地下鉄の駅ですぐ買えますよ！<span class=\"lang-tag\">韓国語で返信 → 相手の言語に自動翻訳</span>",
           "proof.title": "すでに5,900人以上が<br>KOINを使っています。",
           "proof.sub": "旅行者から留学生、交換留学生、韓国在住者まで——国籍や滞在形態を問いません。",
@@ -2300,8 +2297,9 @@
           "nav.proof": "Người dùng",
           "nav.faq": "FAQ",
           "nav.cta": "Tải xuống",
-          "hero.title": "Không lo rào cản ngôn ngữ,<br>hỏi người từng trải thật sự",
-          "hero.sub": "Nội dung tuyển chọn bằng AI, cộng đồng đa ngôn ngữ và camera AI thời gian thực. Mọi thứ bạn cần ở Hàn Quốc, gói gọn trong một ứng dụng.",
+          "hero.title": "Hỏi bất cứ điều gì về Hàn Quốc.<br>Người bản địa trả lời.",
+          "hero.example": "Ví dụ",
+          "hero.sub": "Hỏi bằng ngôn ngữ của bạn. Câu hỏi và câu trả lời đều được tự động dịch.",
           "hero.ctaPrimary": "Xem vì sao bạn cần nó →",
           "hero.qr": "Quét mã<br>để tải ngay",
           "problem.title": "Bản đồ, dịch thuật, đặt chỗ, cộng đồng...<br>đừng cài đến 5 ứng dụng nữa.",
@@ -2343,7 +2341,7 @@
           "features.kommunityPill1": "Tự động dịch",
           "features.kommunityPill2": "Hỏi đáp trực tiếp",
           "features.kommunityPill3": "Mạng lưới người nước ngoài",
-          "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"lang-tag\">Tiếng Tây Ban Nha → đã tự động dịch</span>",
+          "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"qa-translation\">Tôi có thể mua thẻ T-money ở đâu?</span><span class=\"lang-tag\">Tiếng Tây Ban Nha → đã tự động dịch</span>",
           "features.chat2": "Bạn có thể mua ngay ở cửa hàng tiện lợi hoặc ga tàu điện ngầm!<span class=\"lang-tag\">Trả lời bằng tiếng Hàn → tự động dịch cho họ</span>",
           "proof.title": "Hơn 5.900 người<br>đang dùng KOIN.",
           "proof.sub": "Từ du khách, du học sinh, sinh viên trao đổi đến người đang sống tại Hàn Quốc — không phân biệt quốc tịch hay hình thức lưu trú.",
@@ -2556,7 +2554,7 @@
             "email": "team@koreainsider.kr",
             "sameAs": [
               "https://apps.apple.com/kr/app/koin/id6760605411",
-              "https://play.google.com/store/apps/details?id=kr.koreainsider.koin&hl=ko"
+              "https://play.google.com/store/apps/details?id=kr.koreainsider.koin"
             ]
           },
           {
@@ -2576,8 +2574,8 @@
             "operatingSystem": "Android",
             "applicationCategory": "TravelApplication",
             "url": "https://www.koreainsider.kr/",
-            "downloadUrl": "https://play.google.com/store/apps/details?id=kr.koreainsider.koin&hl=ko",
-            "installUrl": "https://play.google.com/store/apps/details?id=kr.koreainsider.koin&hl=ko",
+            "downloadUrl": "https://play.google.com/store/apps/details?id=kr.koreainsider.koin",
+            "installUrl": "https://play.google.com/store/apps/details?id=kr.koreainsider.koin",
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
             "publisher": { "@id": "https://www.koreainsider.kr/#organization" }
           },
