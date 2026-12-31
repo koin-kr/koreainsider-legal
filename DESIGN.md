@@ -10,7 +10,7 @@ All landing page UI (`index.html`) must use **only** the tokens defined in this 
 | `--surface` | `#FFFFFF` | Card surfaces, Q&A cards, language bar, device frame canvas, mobile sticky bar |
 | `--text` | `#1A1D21` | Primary headings, body copy, statistics |
 | `--muted` | `#6B7280` | Secondary descriptions, metadata, captions, inactive controls |
-| `--accent` | `#2563EB` | Brand blue — strictly limited to logo, primary CTA, active/selected states, subtle accents (stat underline, scan line, review stars) |
+| `--accent` | `#2563EB` | Brand blue — strictly limited to logo, links, selected language, subtle accents (stat underline, ratio bar, scan line, review stars). Header download button uses `--text`, not `--accent`; the sticky bottom bar button stays `--accent` |
 | `--border` | `#E5E7EB` | Hairline borders, section dividers, card strokes, device frame outline |
 
 ### Statistics Ratio Bar
@@ -53,7 +53,7 @@ All landing page UI (`index.html`) must use **only** the tokens defined in this 
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--shadow-soft` | `0 8px 24px rgba(26, 29, 33, 0.06)` | **Hero Q&A cards and K-uration marquee cards ONLY** |
+| `--shadow-soft` | `0 8px 24px rgba(26, 29, 33, 0.06)` | **Hero speech bubbles and K-uration marquee cards ONLY** |
 
 - All other components (buttons, review cards, community frame, FAQ, CTA, sticky bar) use flat `--surface` + `1px solid var(--border)` with **no box-shadow**.
 
@@ -63,15 +63,15 @@ Only the following three aspect ratios are permitted for editorial photos and ap
 
 | Asset Type | Ratio | Rule |
 | --- | --- | --- |
-| Hero photo (if present) | `4 / 3` | Subject must fit completely inside the frame via `object-position`; no awkward cropping |
+| Hero photo strip | `4 / 3` desktop, `3 / 4` mobile | 3 K-uration photos, equal height, 6px gap, full-bleed. Strip height is clamped (300–400px), so the ratio may drift at other widths. Crop out text baked into the source image |
 | K-uration cards | `3 / 4` | K-uration desktop width `280px–320px`; photo and localized title text separated inside each card |
-| App screenshots | `9 / 19.5` | Screen-only crop placed inside a pure CSS device frame (Hero vegan Q&A, K-amera before/after, K-ommunity, K-map) |
+| App screenshots | `9 / 19.5` | Screen-only crop placed inside a pure CSS device frame (K-amera before/after, K-ommunity, K-map) |
 
 ## 6. Motion Inventory (Strict Limit: 4 Motions Only)
 
 All animations must honor `@media (prefers-reduced-motion: reduce)`.
 
-1. **Hero Q&A sequential entrance**: 1-shot sequence on initial load inside the Hero vegan Q&A phone (question callout → local replies revealing sequentially). No loop.
+1. **Hero speech bubble sequential entrance**: 1-shot sequence on initial load over the photo strip (question → local reply → local tip). No loop, not replayed on language change.
 2. **AI Camera scan transition**: 1-shot on scroll entry (single `--accent` scan line sweep across original photo → result screen reveal).
 3. **Statistics count-up & ratio bar fill**: 1-shot on scroll entry.
 4. **K-uration slow horizontal marquee**: Continuous slow horizontal flow of 6 `3:4` cards; pauses on hover/focus, pauses when outside viewport, and degrades to a static grid under `prefers-reduced-motion: reduce`.

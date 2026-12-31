@@ -316,12 +316,6 @@
         background: var(--surface);
         pointer-events: none;
       }
-      .hero-phone .phone-frame {
-        box-shadow: var(--shadow-soft);
-      }
-      .hero-phone .phone-callout {
-        box-shadow: var(--shadow-soft);
-      }
 
       /* ===== NAV & LANGUAGE SWITCHER ===== */
       nav {
@@ -401,9 +395,9 @@
         color: var(--surface);
       }
       .nav-cta {
-        padding: 10px 18px;
+        padding: 8px 14px;
         border-radius: var(--radius-btn);
-        background: var(--accent);
+        background: var(--text);
         color: var(--surface);
         font-size: 14px;
         font-weight: 600;
@@ -522,47 +516,122 @@
         font-size: 15px;
       }
 
-      /* ===== 1. HERO (Complete above the fold on 1440x900) ===== */
+      /* ===== 1. HERO (headline + full-bleed photo strip, complete above the fold) ===== */
       .hero {
-        padding: 36px 0 48px;
-      }
-      .hero-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) auto;
-        gap: 56px;
-        align-items: center;
-      }
-      .hero-copy {
-        max-width: 560px;
+        padding: 36px 0 32px;
       }
       .hero-title {
         font-family: var(--font-display);
         font-weight: 700;
-        font-size: clamp(2.35rem, 4.3vw, 3.65rem);
-        line-height: 1.16;
+        font-size: clamp(2.75rem, 5vw, 4.5rem);
+        line-height: 1.12;
         letter-spacing: -0.035em;
-        margin-bottom: 18px;
+        margin-bottom: 14px;
       }
       .hero-sub {
         font-size: 18px;
         color: var(--muted);
-        max-width: 480px;
-        margin-bottom: 28px;
+      }
+      .hero-strip {
+        position: relative;
+        margin: 24px 0;
+        overflow: hidden;
+      }
+      .hero-photos {
+        display: flex;
+        gap: 6px;
+        height: clamp(300px, 25vw, 400px);
+      }
+      .hero-photos img {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero-bubble {
+        position: absolute;
+        width: 284px;
+        padding: 14px;
+        background: var(--surface);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-soft);
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      /* 좌우 말풍선은 헤드라인·배지가 놓인 .wrap 선에 맞춘다 */
+      .hero-bubble-ask {
+        top: 24px;
+        left: max(24px, calc(50% - var(--maxw) / 2 + 24px));
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .hero-bubble-ask .qa-translation {
+        display: block;
+        margin-top: 4px;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .hero-bubble-reply {
+        bottom: 20px;
+        left: 35%;
+      }
+      .hero-bubble-tip {
+        top: 24px;
+        right: max(24px, calc(50% - var(--maxw) / 2 + 24px));
+      }
+      .hero-bubble-tip b,
+      .hero-bubble-tip span {
+        display: block;
+      }
+      .hero-bubble-tip b {
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .hero-bubble .lang-tag {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 400;
+      }
+      .hero-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 32px;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 28px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .hero-stats b {
+        margin-right: 6px;
+        color: var(--text);
+        font-size: 18px;
+        font-weight: 700;
       }
       .qr-box {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        width: 132px;
-        margin-top: 16px;
-        padding: 6px 8px 6px 6px;
+        height: 44px;
+        padding: 3px 12px 3px 4px;
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: var(--radius-btn);
       }
       .qr-box img {
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
         flex-shrink: 0;
       }
       .qr-box span {
@@ -571,38 +640,7 @@
         color: var(--muted);
       }
 
-      /* Hero Phone Visual + Motion #1 (1-shot sequential reveal inside phone) */
-      .hero-visual {
-        display: flex;
-        justify-content: center;
-        padding: 0 24px;
-      }
-      .hero-phone {
-        width: 268px;
-      }
-      .hero-layer {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-      }
-      .hero-chrome-top {
-        clip-path: inset(0 0 85.4% 0);
-      }
-      .hero-chrome-bot {
-        clip-path: inset(92% 0 0 0);
-      }
-      .hero-band-1 {
-        clip-path: inset(14.3% 0 50.3% 0);
-      }
-      .hero-band-2 {
-        clip-path: inset(49.3% 0 33.3% 0);
-      }
-      .hero-band-3 {
-        clip-path: inset(66.3% 0 7.6% 0);
-      }
+      /* Motion #1: 말풍선 순차 등장 1회 */
       @keyframes heroStepIn {
         from {
           opacity: 0;
@@ -1219,6 +1257,13 @@
         }
       }
 
+      /* 말풍선 3개가 겹치기 시작하는 폭 */
+      @media (max-width: 960px) {
+        .hero-bubble-tip {
+          display: none;
+        }
+      }
+
       @media (max-width: 860px) {
         section {
           padding: 56px 0;
@@ -1228,25 +1273,42 @@
           padding: 8px 16px;
         }
         .nav-cta {
-          padding: 8px 14px;
+          padding: 7px 12px;
           font-size: 13px;
         }
         .hero {
-          padding: 28px 0 44px;
-        }
-        .hero-grid {
-          grid-template-columns: 1fr;
-          gap: 32px;
+          padding: 24px 0 28px;
         }
         .hero-title {
           font-size: clamp(2rem, 8.2vw, 2.75rem);
+          margin-bottom: 10px;
         }
         .hero-sub {
           font-size: 16px;
-          margin-bottom: 18px;
+          line-height: 1.5;
         }
-        .hero-phone {
-          width: 232px;
+        .hero-strip {
+          margin: 18px 0;
+        }
+        /* 사진을 3:4로 세우고 오른쪽은 화면 밖으로 흘려 말풍선 자리를 확보 */
+        .hero-photos {
+          height: 312px;
+        }
+        .hero-photos img {
+          flex: 1 0 234px;
+        }
+        .hero-bubble {
+          width: min(272px, calc(100% - 56px));
+          padding: 12px 14px;
+        }
+        .hero-bubble-ask {
+          top: 16px;
+          left: 16px;
+        }
+        .hero-bubble-reply {
+          bottom: 16px;
+          left: auto;
+          right: 16px;
         }
         .ex-grid,
         .reviews-grid {
@@ -1576,38 +1638,57 @@
 
     <!-- 1. HERO -->
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title" data-i18n="hero.title">
-            Ask anything about Korea.<br />Locals answer.
-          </h1>
-          <p class="hero-sub" data-i18n="hero.sub">
-            Ask in your own language. Questions and answers are translated automatically.
-          </p>
-          <div class="store-row">
-            <a
-              class="store-badge"
-              href="https://apps.apple.com/kr/app/koin/id6760605411"
-              target="_blank"
-              rel="noopener"
-            >
-              <img
-                src="assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-                alt="Download on the App Store"
-              />
-            </a>
-            <a
-              class="store-badge"
-              href="https://play.google.com/store/apps/details?id=kr.koreainsider.koin"
-              target="_blank"
-              rel="noopener"
-            >
-              <img
-                src="assets/GetItOnGooglePlay_Badge_Web_color_English.svg"
-                alt="Get it on Google Play"
-              />
-            </a>
-          </div>
+      <div class="wrap">
+        <h1 class="hero-title" data-i18n="hero.title">
+          Ask anything about Korea.<br />Locals answer.
+        </h1>
+        <p class="hero-sub" data-i18n="hero.sub">
+          Ask in your own language. Questions and answers are translated automatically.
+        </p>
+      </div>
+      <!-- 말풍선 문구는 기존 i18n 키만 사용: 언어 선택 시 applyLang()이 함께 바꾼다 -->
+      <div class="hero-strip">
+        <div class="hero-photos">
+          <img src="assets/landing/hero-strip-busan-bridge.webp" width="800" height="600" alt="Step into K-Movies: Busan" data-i18n-alt="alt.card5" />
+          <img src="assets/landing/hero-strip-jjimjilbang.webp" width="800" height="600" alt="How to enjoy Jjimjilbang like a local" data-i18n-alt="alt.card6" />
+          <img src="assets/landing/hero-strip-busan-food.webp" width="800" height="600" alt="Busan Flavors You Can't Miss" data-i18n-alt="alt.card4" />
+        </div>
+        <div class="hero-bubble hero-bubble-ask hero-step-1" data-i18n="features.chat1">
+          ¿Dónde puedo comprar una T-money card?<span class="qa-translation">Where can I buy a T-money card?</span><span class="lang-tag">Spanish → auto-translated</span>
+        </div>
+        <div class="hero-bubble hero-bubble-reply hero-step-2" data-i18n="features.chat2">
+          You can grab one at any convenience store or subway station!<span class="lang-tag">Local in Seoul · replied in Korean → auto-translated</span>
+        </div>
+        <div class="hero-bubble hero-bubble-tip hero-step-3">
+          <b data-i18n="ex.q2">Can I eat Korean BBQ alone?</b>
+          <span data-i18n="ex.a2">Yes, but some places have a minimum order, so ask before you sit down.</span>
+          <span class="lang-tag" data-i18n="ex.busan">Local in Busan</span>
+        </div>
+      </div>
+      <div class="wrap hero-foot">
+        <div class="store-row">
+          <a
+            class="store-badge"
+            href="https://apps.apple.com/kr/app/koin/id6760605411"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
+              alt="Download on the App Store"
+            />
+          </a>
+          <a
+            class="store-badge"
+            href="https://play.google.com/store/apps/details?id=kr.koreainsider.koin"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="assets/GetItOnGooglePlay_Badge_Web_color_English.svg"
+              alt="Get it on Google Play"
+            />
+          </a>
           <div class="qr-box">
             <img
               src="https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=https://www.koreainsider.kr/%23download"
@@ -1616,39 +1697,9 @@
             <span data-i18n="hero.qr">Scan to<br />download instantly</span>
           </div>
         </div>
-
-        <div class="hero-visual">
-          <div class="phone-wrap hero-phone">
-            <div class="phone-frame">
-              <div class="phone-stage">
-                <div class="phone-screen-clip">
-                  <img class="hero-layer hero-chrome-top" src="assets/landing/hero-screen.webp" alt="KOIN community Q&A screen" />
-                  <img class="hero-layer hero-chrome-bot" src="assets/landing/hero-screen.webp" alt="" aria-hidden="true" />
-                  <img class="hero-layer hero-band-1 hero-step-1" src="assets/landing/hero-screen.webp" alt="" aria-hidden="true" />
-                  <img class="hero-layer hero-band-2 hero-step-2" src="assets/landing/hero-screen.webp" alt="" aria-hidden="true" />
-                  <img class="hero-layer hero-band-3 hero-step-3" src="assets/landing/hero-screen.webp" alt="" aria-hidden="true" />
-                </div>
-                <img
-                  class="phone-callout hero-step-1"
-                  src="assets/landing/hero-card-1.webp"
-                  alt="rinainseoul asks: what vegan restaurant can i go to?"
-                  style="left: 5.6416%; top: 15.4171%; width: 104.2035%; height: 14.9947%"
-                />
-                <img
-                  class="phone-callout hero-step-2"
-                  src="assets/landing/hero-card-2.webp"
-                  alt="Local reply from iny"
-                  style="left: -7.0796%; top: 50.3168%; width: 73.5619%; height: 9.1869%"
-                />
-                <img
-                  class="phone-callout hero-step-3"
-                  src="assets/landing/hero-card-3.webp"
-                  alt="Local reply from sally1243"
-                  style="left: 1.2168%; top: 67.4762%; width: 106.5265%; height: 12.5660%"
-                />
-              </div>
-            </div>
-          </div>
+        <div class="hero-stats">
+          <span><b>5,914+</b><span data-i18n="proof.stat1">Total users</span></span>
+          <span><b>29</b><span data-i18n="proof.stat2">Nationalities</span></span>
         </div>
       </div>
     </section>
