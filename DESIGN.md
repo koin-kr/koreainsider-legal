@@ -6,14 +6,22 @@ All landing page UI (`index.html`) must use **only** the tokens defined in this 
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--bg` | `#FAF6EC` | Unified page background across all sections (header, hero, features, proof, community, curation, FAQ, CTA, footer) |
+| `--bg` | `#F7F8FA` | Unified page background across all sections (header, hero, features, proof, community, curation, FAQ, CTA, footer) |
 | `--surface` | `#FFFFFF` | Card surfaces, Q&A cards, language bar, device frame canvas, mobile sticky bar |
 | `--text` | `#1A1D21` | Primary headings, body copy, statistics |
 | `--muted` | `#6B7280` | Secondary descriptions, metadata, captions, inactive controls |
 | `--accent` | `#2563EB` | Brand blue — strictly limited to logo, primary CTA, active/selected states, subtle accents (stat underline, scan line, review stars) |
-| `--border` | `#E7E0D2` | Hairline borders, section dividers, card strokes, device frame outline |
+| `--border` | `#E5E7EB` | Hairline borders, section dividers, card strokes, device frame outline |
+
+### Statistics Ratio Bar
+- Only the first (largest) segment uses `--accent`, at full opacity. No tinted or translucent `--accent` segments.
+- Remaining segments, in order: `--text`, `--muted`, `--muted` at 50% opacity, `--border`.
+
+### Logo Symbol
+- `assets/koin-logo.png` carries its own blue (`#418AF9`) inside the image. Do not use that value for UI.
 
 ### Prohibited Colors & Effects
+- No cream/warm page background or borders (`#FAF6EC`, `#E7E0D2`)
 - No neon or pastel lime (`#e6fb6b`, `#ecf5c0`)
 - No orange/persimmon outline chips (`#a94a16`)
 - No per-section background color swaps (navy `#18234a`, sky blue `#f8faff` / `#eef4ff` / `#dbeafe`, warm beige `#f4eadf`, blue CTA box `#2452d6`)
