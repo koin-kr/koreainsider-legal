@@ -10,7 +10,8 @@ All landing page UI (`index.html`) must use **only** the tokens defined in this 
 | `--surface` | `#FFFFFF` | Card surfaces, Q&A cards, language bar, device frame canvas, mobile sticky bar |
 | `--text` | `#1A1D21` | Primary headings, body copy, statistics |
 | `--muted` | `#6B7280` | Secondary descriptions, metadata, captions, inactive controls |
-| `--accent` | `#2563EB` | Brand blue — strictly limited to logo, links, selected language, subtle accents (stat underline, ratio bar, scan line, review stars). Header download button uses `--text`, not `--accent`; the sticky bottom bar button stays `--accent` |
+| `--accent` | `#2563EB` | Brand blue — strictly limited to logo, links, subtle accents (stat underline, ratio bar, scan line, review stars). Header download button uses `--text`, not `--accent`; the sticky bottom bar button stays `--accent` |
+| `--accent-muted` | `#3369CC` | Selected language pill ONLY (header, mobile bar, mobile menu) |
 | `--border` | `#E5E7EB` | Hairline borders, section dividers, card strokes, device frame outline |
 
 ### Statistics Ratio Bar
@@ -63,7 +64,7 @@ Only the following three aspect ratios are permitted for editorial photos and ap
 
 | Asset Type | Ratio | Rule |
 | --- | --- | --- |
-| Hero photo strip | `4 / 3` desktop, `3 / 4` mobile | 3 photos from one photographer (Theodore Nguyen / Pexels, credited in an `index.html` comment), equal height, 6px gap, full-bleed. Speech bubbles must not cover faces. Strip height is clamped (300–400px), so the ratio may drift at other widths. |
+| Hero photo strip | `4 / 3` desktop, near-square on mobile | 3 photos from one photographer (Theodore Nguyen / Pexels, credited in an `index.html` comment), equal height, 6px gap, full-bleed. Mobile: horizontal swipe with the next photo peeking. One speech bubble per photo, fully inside the photo and never over a face. Strip height is clamped (300–400px), so the ratio may drift at other widths. |
 | K-uration cards | `3 / 4` | K-uration desktop width `280px–320px`; photo and localized title text separated inside each card |
 | App screenshots | `9 / 19.5` | Screen-only crop placed inside a pure CSS device frame (K-amera before/after, K-ommunity, K-map) |
 
@@ -71,7 +72,7 @@ Only the following three aspect ratios are permitted for editorial photos and ap
 
 All animations must honor `@media (prefers-reduced-motion: reduce)`.
 
-1. **Hero speech bubble sequential entrance**: 1-shot sequence on initial load over the photo strip (question → local reply → local tip). No loop, not replayed on language change.
+1. **Hero speech bubble sequential entrance**: 1-shot sequence on initial load over the photo strip (local tip → question → local reply). No loop, not replayed on language change.
 2. **AI Camera scan transition**: 1-shot on scroll entry (single `--accent` scan line sweep across original photo → result screen reveal).
 3. **Statistics count-up & ratio bar fill**: 1-shot on scroll entry.
 4. **K-uration slow horizontal marquee**: Continuous slow horizontal flow of 6 `3:4` cards; pauses on hover/focus, pauses when outside viewport, and degrades to a static grid under `prefers-reduced-motion: reduce`.

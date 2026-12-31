@@ -58,6 +58,7 @@
         --text: #1a1d21;
         --muted: #6b7280;
         --accent: #2563eb;
+        --accent-muted: #3369cc;
         --border: #e5e7eb;
         --radius-card: 16px;
         --radius-btn: 12px;
@@ -391,7 +392,7 @@
         color: var(--accent);
       }
       .lang-switch button.active {
-        background: var(--accent);
+        background: var(--accent-muted);
         color: var(--surface);
       }
       .nav-cta {
@@ -505,8 +506,8 @@
         cursor: pointer;
       }
       .mm-langs button.active {
-        background: var(--accent);
-        border-color: var(--accent);
+        background: var(--accent-muted);
+        border-color: var(--accent-muted);
         color: var(--surface);
       }
       #mobile-menu .nav-cta {
@@ -523,7 +524,7 @@
       .hero-title {
         font-family: var(--font-display);
         font-weight: 700;
-        font-size: clamp(2.75rem, 5vw, 4.5rem);
+        font-size: clamp(2.5rem, 4.4vw, 4rem);
         line-height: 1.12;
         letter-spacing: -0.035em;
         margin-bottom: 20px;
@@ -532,25 +533,36 @@
         font-size: 18px;
         color: var(--muted);
       }
-      .hero-strip {
-        position: relative;
-        margin: 24px 0;
-        overflow: hidden;
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 28px;
       }
       .hero-photos {
         display: flex;
         gap: 6px;
         height: clamp(300px, 25vw, 400px);
+        margin: 24px 0;
       }
-      .hero-photos img {
+      .hero-photo {
+        position: relative;
         flex: 1 1 0;
         min-width: 0;
+        overflow: hidden;
+      }
+      .hero-photo > img {
+        width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: 85% center;
       }
+      /* 말풍선은 각 사진 안에 고정: 얼굴·간판이 있는 위쪽을 비우고 아래에 둔다 */
       .hero-bubble {
         position: absolute;
-        width: 284px;
+        left: 14px;
+        bottom: 14px;
+        width: min(284px, calc(100% - 28px));
         padding: 14px;
         background: var(--surface);
         border-radius: var(--radius-card);
@@ -560,10 +572,7 @@
         font-weight: 600;
         line-height: 1.4;
       }
-      /* 좌우 말풍선은 헤드라인·배지가 놓인 .wrap 선에 맞춘다 */
       .hero-bubble-ask {
-        top: 24px;
-        left: max(24px, calc(50% - var(--maxw) / 2 + 24px));
         color: var(--muted);
         font-size: 13px;
         font-weight: 400;
@@ -574,14 +583,6 @@
         color: var(--text);
         font-size: 16px;
         font-weight: 600;
-      }
-      .hero-bubble-reply {
-        bottom: 20px;
-        left: 19%;
-      }
-      .hero-bubble-tip {
-        bottom: 12px;
-        right: max(24px, calc(50% - var(--maxw) / 2 + 24px));
       }
       .hero-bubble-tip b,
       .hero-bubble-tip span {
@@ -599,13 +600,6 @@
         color: var(--muted);
         font-size: 12px;
         font-weight: 400;
-      }
-      .hero-foot {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px 32px;
       }
       .hero-stats {
         display: flex;
@@ -1257,13 +1251,6 @@
         }
       }
 
-      /* 말풍선 3개가 겹치기 시작하는 폭 */
-      @media (max-width: 960px) {
-        .hero-bubble-tip {
-          display: none;
-        }
-      }
-
       @media (max-width: 860px) {
         section {
           padding: 56px 0;
@@ -1287,29 +1274,20 @@
           font-size: 16px;
           line-height: 1.5;
         }
-        .hero-strip {
-          margin: 18px 0;
-        }
-        /* 사진을 3:4로 세우고 오른쪽은 화면 밖으로 흘려 말풍선 자리를 확보 */
+        /* 사진을 옆으로 넘겨 보는 스트립: 말풍선이 사진 안에서 온전히 읽히는 폭 유지 */
         .hero-photos {
-          height: 312px;
+          height: 300px;
+          margin: 18px 0;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          scrollbar-width: none;
         }
-        .hero-photos img {
-          flex: 1 0 234px;
+        .hero-photos::-webkit-scrollbar {
+          display: none;
         }
-        .hero-bubble {
-          width: min(272px, calc(100% - 56px));
-          padding: 12px 14px;
-        }
-        .hero-bubble-ask {
-          top: 16px;
-          left: 16px;
-          width: 232px;
-        }
-        .hero-bubble-reply {
-          bottom: 16px;
-          left: auto;
-          right: 16px;
+        .hero-photo {
+          flex: 1 0 min(82vw, 320px);
+          scroll-snap-align: start;
         }
         .ex-grid,
         .reviews-grid {
@@ -1358,6 +1336,10 @@
         }
         .shot-col .phone-wrap {
           width: 232px;
+        }
+        /* 헤드라인은 강제 줄바꿈 없이 화면 폭에 맞춰 흐르게 */
+        .hero-title br {
+          display: none;
         }
         .store-badge img {
           height: 40px;
@@ -1641,37 +1623,43 @@
     <section class="hero">
       <div class="wrap">
         <h1 class="hero-title" data-i18n="hero.title">
-          Ask anything about Korea.<br />Locals answer.
+          Menus, signs, questions — <br />locals answer in your language.
         </h1>
-        <div class="store-row">
-          <a
-            class="store-badge"
-            href="https://apps.apple.com/kr/app/koin/id6760605411"
-            target="_blank"
-            rel="noopener"
-          >
-            <img
-              src="assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-              alt="Download on the App Store"
-            />
-          </a>
-          <a
-            class="store-badge"
-            href="https://play.google.com/store/apps/details?id=kr.koreainsider.koin"
-            target="_blank"
-            rel="noopener"
-          >
-            <img
-              src="assets/GetItOnGooglePlay_Badge_Web_color_English.svg"
-              alt="Get it on Google Play"
-            />
-          </a>
-          <div class="qr-box">
-            <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=https://www.koreainsider.kr/%23download"
-              alt="QR code"
-            />
-            <span data-i18n="hero.qr">Scan to<br />download instantly</span>
+        <div class="hero-cta">
+          <div class="store-row">
+            <a
+              class="store-badge"
+              href="https://apps.apple.com/kr/app/koin/id6760605411"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
+                alt="Download on the App Store"
+              />
+            </a>
+            <a
+              class="store-badge"
+              href="https://play.google.com/store/apps/details?id=kr.koreainsider.koin"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/GetItOnGooglePlay_Badge_Web_color_English.svg"
+                alt="Get it on Google Play"
+              />
+            </a>
+            <div class="qr-box">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=https://www.koreainsider.kr/%23download"
+                alt="QR code"
+              />
+              <span data-i18n="hero.qr">Scan to<br />download instantly</span>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <span><b>5,914+</b><span data-i18n="proof.stat1">Total users</span></span>
+            <span><b>29</b><span data-i18n="proof.stat2">Nationalities</span></span>
           </div>
         </div>
       </div>
@@ -1680,32 +1668,32 @@
            https://www.pexels.com/photo/cozy-korean-restaurant-interior-in-seoul-31663813/
            https://www.pexels.com/photo/authentic-korean-street-food-vendor-in-seoul-31858149/
            https://www.pexels.com/photo/charming-street-view-of-seoul-s-traditional-restaurant-31909232/ -->
-      <div class="hero-strip">
-        <div class="hero-photos">
+      <div class="hero-photos">
+        <div class="hero-photo">
           <img src="assets/landing/hero-seoul-restaurant.webp" width="1000" height="750" alt="" />
+          <div class="hero-bubble hero-bubble-tip hero-step-1">
+            <b data-i18n="ex.q2">Can I eat Korean BBQ alone?</b>
+            <span data-i18n="ex.a2">Yes, but some places have a minimum order, so ask before you sit down.</span>
+            <span class="lang-tag" data-i18n="ex.busan">Local in Busan</span>
+          </div>
+        </div>
+        <div class="hero-photo">
           <img src="assets/landing/hero-seoul-vendor.webp" width="1000" height="750" alt="" />
+          <div class="hero-bubble hero-bubble-ask hero-step-2" data-i18n="features.chat1">
+            ¿Dónde puedo comprar una T-money card?<span class="qa-translation">Where can I buy a T-money card?</span><span class="lang-tag">Spanish → auto-translated</span>
+          </div>
+        </div>
+        <div class="hero-photo">
           <img src="assets/landing/hero-seoul-street.webp" width="1000" height="750" alt="" />
-        </div>
-        <div class="hero-bubble hero-bubble-ask hero-step-1" data-i18n="features.chat1">
-          ¿Dónde puedo comprar una T-money card?<span class="qa-translation">Where can I buy a T-money card?</span><span class="lang-tag">Spanish → auto-translated</span>
-        </div>
-        <div class="hero-bubble hero-bubble-reply hero-step-2" data-i18n="features.chat2">
-          You can grab one at any convenience store or subway station!<span class="lang-tag">Local in Seoul · replied in Korean → auto-translated</span>
-        </div>
-        <div class="hero-bubble hero-bubble-tip hero-step-3">
-          <b data-i18n="ex.q2">Can I eat Korean BBQ alone?</b>
-          <span data-i18n="ex.a2">Yes, but some places have a minimum order, so ask before you sit down.</span>
-          <span class="lang-tag" data-i18n="ex.busan">Local in Busan</span>
+          <div class="hero-bubble hero-bubble-reply hero-step-3" data-i18n="features.chat2">
+            You can grab one at any convenience store or subway station!<span class="lang-tag">Local in Seoul · replied in Korean → auto-translated</span>
+          </div>
         </div>
       </div>
-      <div class="wrap hero-foot">
+      <div class="wrap">
         <p class="hero-sub" data-i18n="hero.sub">
           Ask in your own language. Questions and answers are translated automatically.
         </p>
-        <div class="hero-stats">
-          <span><b>5,914+</b><span data-i18n="proof.stat1">Total users</span></span>
-          <span><b>29</b><span data-i18n="proof.stat2">Nationalities</span></span>
-        </div>
       </div>
     </section>
 
@@ -2302,7 +2290,8 @@
     <script>
       /* ================= i18n =================
    ko/en/zh(간체)/ja/vi 사전. zh/ja/vi는 AI 초벌 번역이라 원어민 검수 전 상태입니다.
-   키 구성은 5개 언어가 동일해야 하며, 빠진 키는 en 값으로 폴백됩니다. */
+   키 구성은 5개 언어가 동일해야 하며, 빠진 키는 en 값으로 폴백됩니다.
+   예외: hero.title은 zh/ja/vi 번역이 확정될 때까지 일부러 비워 en으로 폴백합니다. */
       const translations = {
         ko: {
           "nav.problem": "Why KOIN",
@@ -2310,7 +2299,7 @@
           "nav.proof": "이용 현황",
           "nav.faq": "FAQ",
           "nav.cta": "다운로드",
-          "hero.title": "한국, 뭐든 물어보세요.<br>현지인이 답해요.",
+          "hero.title": "메뉴판도, 간판도, 궁금한 것도 — <br>현지인이 내 언어로 답해요.",
           "hero.example": "예시",
           "hero.download": "앱 다운로드",
           "ex.title": "친구에게 묻듯 물어보세요",
@@ -2458,7 +2447,7 @@
           "nav.proof": "Our Users",
           "nav.faq": "FAQ",
           "nav.cta": "Download",
-          "hero.title": "Ask anything about Korea.<br>Locals answer.",
+          "hero.title": "Menus, signs, questions — <br>locals answer in your language.",
           "hero.example": "Example",
           "hero.download": "Download the app",
           "ex.title": "Ask it the way you'd ask a friend",
@@ -2611,7 +2600,6 @@
           "nav.proof": "我们的用户",
           "nav.faq": "FAQ",
           "nav.cta": "下载",
-          "hero.title": "关于韩国，什么都可以问。<br>当地人来回答。",
           "hero.example": "示例",
           "hero.download": "下载应用",
           "ex.title": "像问朋友一样提问",
@@ -2741,7 +2729,6 @@
           "nav.proof": "利用者",
           "nav.faq": "FAQ",
           "nav.cta": "ダウンロード",
-          "hero.title": "韓国のこと、何でも聞いて。<br>地元の人が答えます。",
           "hero.example": "例",
           "hero.download": "アプリをダウンロード",
           "ex.title": "友だちに聞くように質問しよう",
@@ -2871,7 +2858,6 @@
           "nav.proof": "Người dùng",
           "nav.faq": "FAQ",
           "nav.cta": "Tải xuống",
-          "hero.title": "Hỏi bất cứ điều gì về Hàn Quốc.<br>Người bản địa trả lời.",
           "hero.example": "Ví dụ",
           "hero.download": "Tải ứng dụng",
           "ex.title": "Hỏi như đang hỏi một người bạn",
