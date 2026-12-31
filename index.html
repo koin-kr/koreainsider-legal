@@ -1477,30 +1477,6 @@
             <b>29</b> <span data-i18n="proof.stat2">Nationalities</span>
           </p>
           <a class="btn btn-primary hero-download" id="hero-download" href="#download" data-i18n="hero.download">Download the app</a>
-          <div class="hero-store-row">
-            <a
-              class="store-badge"
-              href="https://apps.apple.com/kr/app/koin/id6760605411"
-              target="_blank"
-              rel="noopener"
-            >
-              <img
-                src="assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-                alt="Download on the App Store"
-              />
-            </a>
-            <a
-              class="store-badge"
-              href="https://play.google.com/store/apps/details?id=kr.koreainsider.koin"
-              target="_blank"
-              rel="noopener"
-            >
-              <img
-                src="assets/GetItOnGooglePlay_Badge_Web_color_English.svg"
-                alt="Get it on Google Play"
-              />
-            </a>
-          </div>
           <div class="qr-box">
             <img
               src="https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=https://www.koreainsider.kr/%23download"
@@ -2715,7 +2691,12 @@
       const browserLang = (navigator.languages || [navigator.language])
         .map((l) => String(l).toLowerCase().split("-")[0])
         .find((l) => Object.hasOwn(translations, l));
-      applyLang(localStorage.getItem("koin_lang") || browserLang || "en");
+      // 저장소가 차단된 브라우저에서도 나머지 스크립트는 계속 실행
+      let savedLang = null;
+      try {
+        savedLang = localStorage.getItem("koin_lang");
+      } catch (e) {}
+      applyLang(savedLang || browserLang || "en");
 
       // 히어로 다운로드 버튼: 휴대폰은 해당 스토어로, 그 외는 하단 다운로드 영역으로
       const storeUrl = /Android/i.test(navigator.userAgent)
@@ -2729,7 +2710,9 @@
         .forEach((btn) => {
           btn.addEventListener("click", () => {
             applyLang(btn.dataset.lang);
-            localStorage.setItem("koin_lang", btn.dataset.lang);
+            try {
+              localStorage.setItem("koin_lang", btn.dataset.lang);
+            } catch (e) {}
           });
         });
 
@@ -2785,7 +2768,7 @@
         function tick(now) {
           const p = Math.min((now - start) / dur, 1);
           const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+          el.textContent = Math.round(target * eased).toLocaleString("en-US") + suffix;
           if (p < 1) requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
