@@ -324,7 +324,7 @@
         font-size: 22px;
         cursor: pointer;
       }
-      @media (max-width: 860px) {
+      @media (max-width: 1040px) {
         .nav-links {
           display: none;
         }
@@ -647,7 +647,7 @@
         cursor: pointer;
         color: var(--text);
       }
-      @media (max-width: 860px) {
+      @media (max-width: 1040px) {
         .nav-links {
           display: none;
         }
@@ -691,6 +691,7 @@
       }
       .mm-langs {
         display: flex;
+        flex-wrap: wrap;
         gap: 10px;
         margin-top: 28px;
       }
@@ -726,6 +727,7 @@
         font-weight: 700;
         font-family: var(--sans);
         color: var(--text);
+        white-space: nowrap;
       }
       @media (max-width: 600px) {
         /* 헤더 2줄: 언어 줄(44px)은 스크롤하면 올라가고 로고·메뉴 줄만 남는다 */
@@ -749,7 +751,7 @@
           margin-bottom: 0;
         }
         nav .nav-right .lang-switch button {
-          flex: 1;
+          flex: 1 1 auto;
           min-height: 44px;
         }
         nav .lang-switch button.active {
@@ -904,14 +906,62 @@
       /* 브랜드 파랑은 행동 버튼에 */
       nav .nav-cta,
       #mobile-menu .nav-cta,
-      #sticky-bar .btn-primary {
+      #sticky-bar .btn-primary,
+      .hero-get .btn-primary {
         background: var(--cobalt);
+      }
+      .hero-download {
+        justify-content: center;
+        min-width: 260px;
+        margin-bottom: 14px;
+        font-size: 17px;
+      }
+      #examples {
+        padding: 56px 0;
+      }
+      .ex-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .ex-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+      .ex-card h3 {
+        font-family: var(--sans);
+        font-size: 17px;
+        letter-spacing: 0;
+      }
+      .ex-who {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--cobalt);
+        font-size: 13px;
+      }
+      .ex-who b,
+      .ex-who small {
+        display: block;
+      }
+      .ex-who small {
+        color: var(--sub);
+        font-size: 12px;
+      }
+      @media (max-width: 860px) {
+        .ex-grid {
+          grid-template-columns: 1fr;
+        }
       }
       @media (max-width: 900px) {
         .hero {
           padding: 20px 0 48px;
         }
-        /* 모바일 순서: 제목 → 사진 → 다운로드 → 질문·답 */
+        /* 모바일 순서: 제목 → 질문·답 → 다운로드 → 사진 (첫 화면에 질문·답이 보이게) */
         .hero-grid {
           display: flex;
           flex-direction: column;
@@ -924,15 +974,16 @@
           order: 1;
         }
         .scene-photo {
-          order: 2;
-          margin-bottom: 16px;
+          order: 4;
+          margin-top: 16px;
         }
         .hero-get {
           order: 3;
+          margin-top: 20px;
         }
         .qa-example,
         .qa {
-          order: 4;
+          order: 2;
           margin-top: 10px;
         }
         .hero-copy {
@@ -1313,6 +1364,17 @@
       >
         <path d="M4 7h16M4 12h16M4 17h16" />
       </symbol>
+      <symbol
+        id="i-user"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      >
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5" />
+      </symbol>
       <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
         <path
           d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.1 6.6L12 17.6l-5.8 3 1.1-6.6-4.8-4.6 6.6-.9Z"
@@ -1344,11 +1406,11 @@
         </div>
         <div class="nav-right">
           <div class="lang-switch">
-            <button data-lang="ko" aria-label="한국어">KO</button>
-            <button data-lang="en" aria-label="English" class="active">EN</button>
-            <button data-lang="zh" aria-label="中文">中</button>
-            <button data-lang="ja" aria-label="日本語">日</button>
-            <button data-lang="vi" aria-label="Tiếng Việt">VI</button>
+            <button data-lang="ko" lang="ko">한국어</button>
+            <button data-lang="en" lang="en" class="active">English</button>
+            <button data-lang="zh" lang="zh">中文</button>
+            <button data-lang="ja" lang="ja">日本語</button>
+            <button data-lang="vi" lang="vi">Tiếng Việt</button>
           </div>
           <a class="nav-cta" href="#download" data-i18n="nav.cta">Download</a>
           <button class="hamburger" id="menu-open" aria-label="Menu" data-i18n-aria="aria.menu">
@@ -1372,11 +1434,11 @@
       <a href="#problem" data-i18n="nav.problem">Why KOIN</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
       <div class="mm-langs">
-        <button data-lang="ko">KO</button>
-        <button data-lang="en" class="active">EN</button>
-        <button data-lang="zh">中</button>
-        <button data-lang="ja">日</button>
-        <button data-lang="vi">VI</button>
+        <button data-lang="ko" lang="ko">한국어</button>
+        <button data-lang="en" lang="en" class="active">English</button>
+        <button data-lang="zh" lang="zh">中文</button>
+        <button data-lang="ja" lang="ja">日本語</button>
+        <button data-lang="vi" lang="vi">Tiếng Việt</button>
       </div>
       <a class="nav-cta" href="#download" data-i18n="nav.cta">Download</a>
     </div>
@@ -1405,7 +1467,7 @@
           <div class="qa qa-answer" data-i18n="features.chat2">
             You can grab one at any convenience store or subway station!<span
               class="lang-tag"
-              >Replied in Korean → auto-translated for them</span
+              >Local in Seoul · replied in Korean → auto-translated</span
             >
           </div>
         </div>
@@ -1414,6 +1476,7 @@
             <b>5,914+</b> <span data-i18n="proof.stat1">Total users</span> ·
             <b>29</b> <span data-i18n="proof.stat2">Nationalities</span>
           </p>
+          <a class="btn btn-primary hero-download" id="hero-download" href="#download" data-i18n="hero.download">Download the app</a>
           <div class="hero-store-row">
             <a
               class="store-badge"
@@ -1445,6 +1508,42 @@
             />
             <span data-i18n="hero.qr">Scan to<br />download instantly</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 질문·답 예시 카드: 실제 게시글이 아니므로 Example 표기 유지 -->
+    <section id="examples">
+      <div class="wrap">
+        <h2 class="section-title" data-i18n="ex.title">Ask it the way you'd ask a friend</h2>
+        <div class="ex-grid">
+          <article class="ex-card">
+            <span class="qa-example" data-i18n="hero.example">Example</span>
+            <h3 data-i18n="ex.q1">Do I need to tip at restaurants?</h3>
+            <div class="ex-who">
+              <svg class="icon-lg" aria-hidden="true"><use href="#i-user" /></svg>
+              <span><b data-i18n="ex.seoul">Local in Seoul</b><small data-i18n="ex.lang">Answered in Korean → auto-translated</small></span>
+            </div>
+            <p data-i18n="ex.a1">No, tipping isn't expected. Just pay the bill.</p>
+          </article>
+          <article class="ex-card">
+            <span class="qa-example" data-i18n="hero.example">Example</span>
+            <h3 data-i18n="ex.q2">Can I eat Korean BBQ alone?</h3>
+            <div class="ex-who">
+              <svg class="icon-lg" aria-hidden="true"><use href="#i-user" /></svg>
+              <span><b data-i18n="ex.busan">Local in Busan</b><small data-i18n="ex.lang">Answered in Korean → auto-translated</small></span>
+            </div>
+            <p data-i18n="ex.a2">Yes, but some places have a minimum order, so ask before you sit down.</p>
+          </article>
+          <article class="ex-card">
+            <span class="qa-example" data-i18n="hero.example">Example</span>
+            <h3 data-i18n="ex.q3">How do I call the staff at a restaurant?</h3>
+            <div class="ex-who">
+              <svg class="icon-lg" aria-hidden="true"><use href="#i-user" /></svg>
+              <span><b data-i18n="ex.seoul">Local in Seoul</b><small data-i18n="ex.lang">Answered in Korean → auto-translated</small></span>
+            </div>
+            <p data-i18n="ex.a3">Press the button on the table if there is one, or just say "jeogiyo".</p>
+          </article>
         </div>
       </div>
     </section>
@@ -1901,6 +2000,17 @@
           "nav.cta": "다운로드",
           "hero.title": "한국, 뭐든 물어보세요.<br>현지인이 답해요.",
           "hero.example": "예시",
+          "hero.download": "앱 다운로드",
+          "ex.title": "친구에게 묻듯 물어보세요",
+          "ex.q1": "식당에서 팁을 줘야 하나요?",
+          "ex.a1": "아니요, 팁은 안 줘도 돼요. 음식값만 계산하면 돼요.",
+          "ex.q2": "고깃집에 혼자 가도 되나요?",
+          "ex.a2": "네, 다만 최소 주문이 있는 곳도 있으니 앉기 전에 물어보세요.",
+          "ex.q3": "식당에서 직원은 어떻게 부르나요?",
+          "ex.a3": "테이블에 호출벨이 있으면 누르고, 없으면 \"저기요\" 하면 돼요.",
+          "ex.seoul": "서울 현지인",
+          "ex.busan": "부산 현지인",
+          "ex.lang": "한국어로 답변",
           "hero.sub": "내 언어로 물어보세요. 질문과 답변은 자동으로 번역돼요.",
           "hero.ctaPrimary": "자세히 알아보기 →",
           "hero.qr": "스캔해서<br>바로 다운로드",
@@ -1953,7 +2063,7 @@
           "features.chat1":
             '¿Dónde puedo comprar una T-money card?<span class="qa-translation">티머니 카드는 어디서 살 수 있나요?</span><span class="lang-tag">스페인어 → 자동 번역됨</span>',
           "features.chat2":
-            '편의점이나 지하철역에서 바로 살 수 있어요!<span class="lang-tag">한국어로 답장 → 상대 언어로 자동 번역</span>',
+            '편의점이나 지하철역에서 바로 살 수 있어요!<span class="lang-tag">서울 현지인 · 한국어로 답장 → 상대 언어로 자동 번역</span>',
           "proof.title": "이미 5,900명 넘게<br>Koin과 함께하고 있어요.",
           "proof.sub":
             "여행객부터 유학생, 교환학생, 한국 거주자까지 — 국적과 체류 형태를 가리지 않아요.",
@@ -2037,6 +2147,17 @@
           "nav.cta": "Download",
           "hero.title": "Ask anything about Korea.<br>Locals answer.",
           "hero.example": "Example",
+          "hero.download": "Download the app",
+          "ex.title": "Ask it the way you'd ask a friend",
+          "ex.q1": "Do I need to tip at restaurants?",
+          "ex.a1": "No, tipping isn't expected. Just pay the bill.",
+          "ex.q2": "Can I eat Korean BBQ alone?",
+          "ex.a2": "Yes, but some places have a minimum order, so ask before you sit down.",
+          "ex.q3": "How do I call the staff at a restaurant?",
+          "ex.a3": "Press the button on the table if there is one, or just say \"jeogiyo\".",
+          "ex.seoul": "Local in Seoul",
+          "ex.busan": "Local in Busan",
+          "ex.lang": "Answered in Korean → auto-translated",
           "hero.sub":
             "Ask in your own language. Questions and answers are translated automatically.",
           "hero.ctaPrimary": "See why you need it →",
@@ -2090,7 +2211,7 @@
           "features.chat1":
             '¿Dónde puedo comprar una T-money card?<span class="qa-translation">Where can I buy a T-money card?</span><span class="lang-tag">Spanish → auto-translated</span>',
           "features.chat2":
-            'You can grab one at any convenience store or subway station!<span class="lang-tag">Replied in Korean → auto-translated for them</span>',
+            'You can grab one at any convenience store or subway station!<span class="lang-tag">Local in Seoul · replied in Korean → auto-translated</span>',
           "proof.title": "Over 5,900 people<br>are already using KOIN.",
           "proof.sub":
             "From travellers to exchange students, international students, and residents — everyone's welcome.",
@@ -2178,6 +2299,17 @@
           "nav.cta": "下载",
           "hero.title": "关于韩国，什么都可以问。<br>当地人来回答。",
           "hero.example": "示例",
+          "hero.download": "下载应用",
+          "ex.title": "像问朋友一样提问",
+          "ex.q1": "在餐厅需要给小费吗？",
+          "ex.a1": "不需要，韩国没有给小费的习惯，付餐费就行。",
+          "ex.q2": "可以一个人去吃韩式烤肉吗？",
+          "ex.a2": "可以，不过有些店有最低点单量，入座前先问一下。",
+          "ex.q3": "在餐厅怎么叫服务员？",
+          "ex.a3": "桌上有呼叫铃就按铃，没有的话说一声“jeogiyo”就行。",
+          "ex.seoul": "首尔当地人",
+          "ex.busan": "釜山当地人",
+          "ex.lang": "用韩语回答 → 已自动翻译",
           "hero.sub": "用你自己的语言提问，问题和回答都会自动翻译。",
           "hero.ctaPrimary": "了解为什么需要它 →",
           "hero.qr": "扫码<br>立即下载",
@@ -2221,7 +2353,7 @@
           "features.kommunityPill2": "实时问答",
           "features.kommunityPill3": "外国人社交网络",
           "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"qa-translation\">在哪里可以买到 T-money 卡？</span><span class=\"lang-tag\">西班牙语 → 已自动翻译</span>",
-          "features.chat2": "在便利店或地铁站就能直接买到！<span class=\"lang-tag\">用韩语回复 → 自动翻译成对方的语言</span>",
+          "features.chat2": "在便利店或地铁站就能直接买到！<span class=\"lang-tag\">首尔当地人 · 用韩语回复 → 自动翻译成对方的语言</span>",
           "proof.title": "已有 5,900 多人<br>正在使用 KOIN。",
           "proof.sub": "从游客到留学生、交换生、在韩居民——不论国籍和居留身份，都欢迎。",
           "proof.stat1": "累计用户",
@@ -2297,6 +2429,17 @@
           "nav.cta": "ダウンロード",
           "hero.title": "韓国のこと、何でも聞いて。<br>地元の人が答えます。",
           "hero.example": "例",
+          "hero.download": "アプリをダウンロード",
+          "ex.title": "友だちに聞くように質問しよう",
+          "ex.q1": "飲食店でチップは必要ですか？",
+          "ex.a1": "いいえ、チップは不要です。料理の代金だけ払えば大丈夫です。",
+          "ex.q2": "韓国焼肉は一人でも行けますか？",
+          "ex.a2": "はい。ただ、最低注文量があるお店もあるので、座る前に聞いてみてください。",
+          "ex.q3": "お店で店員さんはどう呼びますか？",
+          "ex.a3": "テーブルに呼び出しボタンがあれば押して、なければ「チョギヨ」と声をかけてください。",
+          "ex.seoul": "ソウルの地元の人",
+          "ex.busan": "釜山の地元の人",
+          "ex.lang": "韓国語で回答 → 自動翻訳済み",
           "hero.sub": "自分の言語で質問できます。質問も回答も自動で翻訳されます。",
           "hero.ctaPrimary": "なぜ必要なのか見てみる →",
           "hero.qr": "スキャンして<br>すぐダウンロード",
@@ -2340,7 +2483,7 @@
           "features.kommunityPill2": "リアルタイムQ&A",
           "features.kommunityPill3": "外国人ネットワーク",
           "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"qa-translation\">T-moneyカードはどこで買えますか？</span><span class=\"lang-tag\">スペイン語 → 自動翻訳済み</span>",
-          "features.chat2": "コンビニや地下鉄の駅ですぐ買えますよ！<span class=\"lang-tag\">韓国語で返信 → 相手の言語に自動翻訳</span>",
+          "features.chat2": "コンビニや地下鉄の駅ですぐ買えますよ！<span class=\"lang-tag\">ソウルの地元の人 · 韓国語で返信 → 相手の言語に自動翻訳</span>",
           "proof.title": "すでに5,900人以上が<br>KOINを使っています。",
           "proof.sub": "旅行者から留学生、交換留学生、韓国在住者まで——国籍や滞在形態を問いません。",
           "proof.stat1": "累計ユーザー数",
@@ -2416,6 +2559,17 @@
           "nav.cta": "Tải xuống",
           "hero.title": "Hỏi bất cứ điều gì về Hàn Quốc.<br>Người bản địa trả lời.",
           "hero.example": "Ví dụ",
+          "hero.download": "Tải ứng dụng",
+          "ex.title": "Hỏi như đang hỏi một người bạn",
+          "ex.q1": "Ăn ở nhà hàng có cần cho tiền boa không?",
+          "ex.a1": "Không, ở Hàn không cần boa. Chỉ cần trả tiền món ăn.",
+          "ex.q2": "Đi ăn thịt nướng Hàn một mình được không?",
+          "ex.a2": "Được, nhưng một số quán yêu cầu gọi tối thiểu, nên hãy hỏi trước khi ngồi.",
+          "ex.q3": "Gọi nhân viên ở nhà hàng thế nào?",
+          "ex.a3": "Nếu trên bàn có chuông thì bấm, không thì chỉ cần gọi \"jeogiyo\".",
+          "ex.seoul": "Người bản địa ở Seoul",
+          "ex.busan": "Người bản địa ở Busan",
+          "ex.lang": "Trả lời bằng tiếng Hàn → đã tự động dịch",
           "hero.sub": "Hỏi bằng ngôn ngữ của bạn. Câu hỏi và câu trả lời đều được tự động dịch.",
           "hero.ctaPrimary": "Xem vì sao bạn cần nó →",
           "hero.qr": "Quét mã<br>để tải ngay",
@@ -2459,7 +2613,7 @@
           "features.kommunityPill2": "Hỏi đáp trực tiếp",
           "features.kommunityPill3": "Mạng lưới người nước ngoài",
           "features.chat1": "¿Dónde puedo comprar una T-money card?<span class=\"qa-translation\">Tôi có thể mua thẻ T-money ở đâu?</span><span class=\"lang-tag\">Tiếng Tây Ban Nha → đã tự động dịch</span>",
-          "features.chat2": "Bạn có thể mua ngay ở cửa hàng tiện lợi hoặc ga tàu điện ngầm!<span class=\"lang-tag\">Trả lời bằng tiếng Hàn → tự động dịch cho họ</span>",
+          "features.chat2": "Bạn có thể mua ngay ở cửa hàng tiện lợi hoặc ga tàu điện ngầm!<span class=\"lang-tag\">Người bản địa ở Seoul · trả lời bằng tiếng Hàn → tự động dịch</span>",
           "proof.title": "Hơn 5.900 người<br>đang dùng KOIN.",
           "proof.sub": "Từ du khách, du học sinh, sinh viên trao đổi đến người đang sống tại Hàn Quốc — không phân biệt quốc tịch hay hình thức lưu trú.",
           "proof.stat1": "Tổng người dùng",
@@ -2557,8 +2711,19 @@
           });
       }
 
-      // 첫 방문은 영어. 직접 고른 언어만 저장해서 다음 방문에 사용
-      applyLang(localStorage.getItem("koin_lang") || "en");
+      // 직접 고른 언어가 있으면 그대로, 없으면 브라우저 언어(지원 5개 중), 그 외는 영어. 직접 고른 언어만 저장
+      const browserLang = (navigator.languages || [navigator.language])
+        .map((l) => String(l).toLowerCase().split("-")[0])
+        .find((l) => Object.hasOwn(translations, l));
+      applyLang(localStorage.getItem("koin_lang") || browserLang || "en");
+
+      // 히어로 다운로드 버튼: 휴대폰은 해당 스토어로, 그 외는 하단 다운로드 영역으로
+      const storeUrl = /Android/i.test(navigator.userAgent)
+        ? "https://play.google.com/store/apps/details?id=kr.koreainsider.koin"
+        : /iPhone|iPad|iPod/i.test(navigator.userAgent)
+          ? "https://apps.apple.com/kr/app/koin/id6760605411"
+          : null;
+      if (storeUrl) document.getElementById("hero-download").href = storeUrl;
       document
         .querySelectorAll(".lang-switch button, .mm-langs button")
         .forEach((btn) => {
