@@ -63,7 +63,7 @@ Only the following three aspect ratios are permitted for editorial photos and ap
 
 | Asset Type | Ratio | Rule |
 | --- | --- | --- |
-| Hero photo strip | `4 / 3` desktop, `3 / 4` mobile | 3 K-uration photos, equal height, 6px gap, full-bleed. Strip height is clamped (300–400px), so the ratio may drift at other widths. Crop out text baked into the source image |
+| Hero photo strip | `4 / 3` desktop, `3 / 4` mobile | 3 photos from one photographer (Theodore Nguyen / Pexels, credited in an `index.html` comment), equal height, 6px gap, full-bleed. Speech bubbles must not cover faces. Strip height is clamped (300–400px), so the ratio may drift at other widths. |
 | K-uration cards | `3 / 4` | K-uration desktop width `280px–320px`; photo and localized title text separated inside each card |
 | App screenshots | `9 / 19.5` | Screen-only crop placed inside a pure CSS device frame (K-amera before/after, K-ommunity, K-map) |
 

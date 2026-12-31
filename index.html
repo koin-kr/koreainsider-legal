@@ -526,7 +526,7 @@
         font-size: clamp(2.75rem, 5vw, 4.5rem);
         line-height: 1.12;
         letter-spacing: -0.035em;
-        margin-bottom: 14px;
+        margin-bottom: 20px;
       }
       .hero-sub {
         font-size: 18px;
@@ -577,10 +577,10 @@
       }
       .hero-bubble-reply {
         bottom: 20px;
-        left: 35%;
+        left: 19%;
       }
       .hero-bubble-tip {
-        top: 24px;
+        bottom: 12px;
         right: max(24px, calc(50% - var(--maxw) / 2 + 24px));
       }
       .hero-bubble-tip b,
@@ -1281,7 +1281,7 @@
         }
         .hero-title {
           font-size: clamp(2rem, 8.2vw, 2.75rem);
-          margin-bottom: 10px;
+          margin-bottom: 14px;
         }
         .hero-sub {
           font-size: 16px;
@@ -1304,6 +1304,7 @@
         .hero-bubble-ask {
           top: 16px;
           left: 16px;
+          width: 232px;
         }
         .hero-bubble-reply {
           bottom: 16px;
@@ -1642,30 +1643,6 @@
         <h1 class="hero-title" data-i18n="hero.title">
           Ask anything about Korea.<br />Locals answer.
         </h1>
-        <p class="hero-sub" data-i18n="hero.sub">
-          Ask in your own language. Questions and answers are translated automatically.
-        </p>
-      </div>
-      <!-- 말풍선 문구는 기존 i18n 키만 사용: 언어 선택 시 applyLang()이 함께 바꾼다 -->
-      <div class="hero-strip">
-        <div class="hero-photos">
-          <img src="assets/landing/hero-strip-busan-bridge.webp" width="800" height="600" alt="Step into K-Movies: Busan" data-i18n-alt="alt.card5" />
-          <img src="assets/landing/hero-strip-jjimjilbang.webp" width="800" height="600" alt="How to enjoy Jjimjilbang like a local" data-i18n-alt="alt.card6" />
-          <img src="assets/landing/hero-strip-busan-food.webp" width="800" height="600" alt="Busan Flavors You Can't Miss" data-i18n-alt="alt.card4" />
-        </div>
-        <div class="hero-bubble hero-bubble-ask hero-step-1" data-i18n="features.chat1">
-          ¿Dónde puedo comprar una T-money card?<span class="qa-translation">Where can I buy a T-money card?</span><span class="lang-tag">Spanish → auto-translated</span>
-        </div>
-        <div class="hero-bubble hero-bubble-reply hero-step-2" data-i18n="features.chat2">
-          You can grab one at any convenience store or subway station!<span class="lang-tag">Local in Seoul · replied in Korean → auto-translated</span>
-        </div>
-        <div class="hero-bubble hero-bubble-tip hero-step-3">
-          <b data-i18n="ex.q2">Can I eat Korean BBQ alone?</b>
-          <span data-i18n="ex.a2">Yes, but some places have a minimum order, so ask before you sit down.</span>
-          <span class="lang-tag" data-i18n="ex.busan">Local in Busan</span>
-        </div>
-      </div>
-      <div class="wrap hero-foot">
         <div class="store-row">
           <a
             class="store-badge"
@@ -1697,6 +1674,34 @@
             <span data-i18n="hero.qr">Scan to<br />download instantly</span>
           </div>
         </div>
+      </div>
+      <!-- 말풍선 문구는 기존 i18n 키만 사용: 언어 선택 시 applyLang()이 함께 바꾼다 -->
+      <!-- 사진: Theodore Nguyen / Pexels (Pexels License, https://www.pexels.com/license/)
+           https://www.pexels.com/photo/cozy-korean-restaurant-interior-in-seoul-31663813/
+           https://www.pexels.com/photo/authentic-korean-street-food-vendor-in-seoul-31858149/
+           https://www.pexels.com/photo/charming-street-view-of-seoul-s-traditional-restaurant-31909232/ -->
+      <div class="hero-strip">
+        <div class="hero-photos">
+          <img src="assets/landing/hero-seoul-restaurant.webp" width="1000" height="750" alt="" />
+          <img src="assets/landing/hero-seoul-vendor.webp" width="1000" height="750" alt="" />
+          <img src="assets/landing/hero-seoul-street.webp" width="1000" height="750" alt="" />
+        </div>
+        <div class="hero-bubble hero-bubble-ask hero-step-1" data-i18n="features.chat1">
+          ¿Dónde puedo comprar una T-money card?<span class="qa-translation">Where can I buy a T-money card?</span><span class="lang-tag">Spanish → auto-translated</span>
+        </div>
+        <div class="hero-bubble hero-bubble-reply hero-step-2" data-i18n="features.chat2">
+          You can grab one at any convenience store or subway station!<span class="lang-tag">Local in Seoul · replied in Korean → auto-translated</span>
+        </div>
+        <div class="hero-bubble hero-bubble-tip hero-step-3">
+          <b data-i18n="ex.q2">Can I eat Korean BBQ alone?</b>
+          <span data-i18n="ex.a2">Yes, but some places have a minimum order, so ask before you sit down.</span>
+          <span class="lang-tag" data-i18n="ex.busan">Local in Busan</span>
+        </div>
+      </div>
+      <div class="wrap hero-foot">
+        <p class="hero-sub" data-i18n="hero.sub">
+          Ask in your own language. Questions and answers are translated automatically.
+        </p>
         <div class="hero-stats">
           <span><b>5,914+</b><span data-i18n="proof.stat1">Total users</span></span>
           <span><b>29</b><span data-i18n="proof.stat2">Nationalities</span></span>
